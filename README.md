@@ -16,7 +16,15 @@ Aplicación web Cliente-Servidor completa con separación estricta entre capa de
 * **Centro de Alertas Automáticas:** Notificación visual de **stock mínimo/agotado** (con reposición rápida `+10`) y **control de fechas de caducidad**.
 * **Revisión de Pedidos:** Listado completo y actualización del estado de entrega en tiempo real.
 
-## Inicio Rápido
+## Despliegue en la Nube (Activo)
+
+* **Tienda Virtual (Producción):** https://aurafresca-perecederos.onrender.com
+* **Panel Administrativo:** https://aurafresca-perecederos.onrender.com/admin.html
+* **API Health Check (JSON):** https://aurafresca-perecederos.onrender.com/api/health
+* **Repositorio:** https://github.com/Castacod/aurafresca-taller2
+* **Infraestructura:** Render (Web Service Node.js) + MongoDB Atlas (Clúster gratuito M0)
+
+## Inicio Rápido Local
 
 ```bash
 # 1. Instalar dependencias

@@ -407,4 +407,8 @@ CORS_ORIGIN=*
 ### 6.3 Despliegue en la Nube (Render + MongoDB Atlas)
 Consulta el paso a paso completo en [GUIA_DESPLIEGUE.md](./GUIA_DESPLIEGUE.md).
 
-* **URL pública del proyecto en la nube:** `https://<tu-servicio>.onrender.com` *(completar al publicar en Render, mínimo 3 días antes de la sustentación).*
+* **Repositorio GitHub:** https://github.com/Castacod/aurafresca-taller2
+* **URL pública del proyecto en la nube:** https://aurafresca-perecederos.onrender.com
+* **Verificación JSON de la API en producción:** https://aurafresca-perecederos.onrender.com/api/health
+* **Panel Administrativo en la nube:** https://aurafresca-perecederos.onrender.com/admin.html
+* **Base de datos en la nube:** MongoDB Atlas (Clúster gratuito `M0` — base `aurafresca_db`)
