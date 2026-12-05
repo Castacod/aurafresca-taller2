@@ -162,11 +162,88 @@ function renderSharedUI(state) {
   if (btnClear) btnClear.disabled = !items.length;
 }
 
+let googleScriptPromise = null;
+
+function loadGoogleIdentityScript() {
+  if (window.google?.accounts?.id) {
+    return Promise.resolve(window.google);
+  }
+  if (!googleScriptPromise) {
+    googleScriptPromise = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      script.onload = () => resolve(window.google);
+      script.onerror = () => reject(new Error('No se pudo cargar Google Identity Services.'));
+      document.head.appendChild(script);
+    });
+  }
+  return googleScriptPromise;
+}
+
+async function initGoogleSignInButton(onAuthChanged) {
+  const section = document.getElementById('google-auth-section');
+  const slot = document.getElementById('google-btn-slot');
+  const note = document.getElementById('google-auth-note');
+  if (!section || !slot) return;
+
+  try {
+    const cfg = await api.auth.config();
+    if (!cfg.data?.googleEnabled || !cfg.data?.googleClientId) {
+      if (note) {
+        note.textContent = 'Google Sign-In pendiente de configurar (variable GOOGLE_CLIENT_ID).';
+      }
+      slot.innerHTML = '';
+      return;
+    }
+
+    await loadGoogleIdentityScript();
+    if (!window.google?.accounts?.id) return;
+
+    window.google.accounts.id.initialize({
+      client_id: cfg.data.googleClientId,
+      callback: async (response) => {
+        if (!response?.credential) return;
+        try {
+          const res = await api.auth.google(response.credential);
+          await setAuthenticatedUser(res.data.usuario, res.data.token);
+          document.getElementById('auth-dialog')?.close();
+          const msg = res.data.esNuevoUsuario
+            ? `¡Cuenta verificada y creada con Google! Bienvenido, ${res.data.usuario.nombre}.`
+            : `Sesión iniciada con Google como ${res.data.usuario.nombre}.`;
+          showToast(msg, 'success');
+          if (onAuthChanged) onAuthChanged(res.data.usuario);
+        } catch (error) {
+          showToast(error.message, 'error');
+        }
+      }
+    });
+
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    slot.innerHTML = '';
+    window.google.accounts.id.renderButton(slot, {
+      theme: isDark ? 'filled_black' : 'outline',
+      size: 'large',
+      shape: 'pill',
+      text: 'continue_with',
+      logo_alignment: 'left',
+      locale: 'es',
+      width: 300
+    });
+  } catch {
+    if (note) {
+      note.textContent = 'No se pudo cargar el botón de Google. Usa correo y contraseña.';
+    }
+  }
+}
+
 export function initSharedUI(options = {}) {
   const { onOrderCreated = null, onAuthChanged = null } = options;
 
   subscribe(renderSharedUI);
   renderSharedUI(store);
+  initGoogleSignInButton(onAuthChanged);
 
   // Toggle de tema
   document.getElementById('btn-theme-toggle')?.addEventListener('click', toggleTheme);

@@ -11,14 +11,16 @@ function createApp() {
 
   app.use(
     helmet({
+      crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
-          scriptSrc: ["'self'"],
-          styleSrc: ["'self'", 'https://fonts.googleapis.com'],
+          scriptSrc: ["'self'", 'https://accounts.google.com'],
+          styleSrc: ["'self'", 'https://fonts.googleapis.com', 'https://accounts.google.com'],
           fontSrc: ["'self'", 'https://fonts.gstatic.com'],
           imgSrc: ["'self'", 'data:', 'https:', 'http:'],
-          connectSrc: ["'self'"]
+          frameSrc: ["'self'", 'https://accounts.google.com'],
+          connectSrc: ["'self'", 'https://accounts.google.com', 'https://oauth2.googleapis.com']
         }
       }
     })

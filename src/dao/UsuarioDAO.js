@@ -23,6 +23,10 @@ class UsuarioDAO {
     return this._col().insertOne(datosUsuario);
   }
 
+  async actualizar(id, camposActualizados) {
+    return this._col().updateById(id, camposActualizados);
+  }
+
   async listar() {
     return this._col().find({}, { sort: { createdAt: -1 } });
   }

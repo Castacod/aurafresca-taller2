@@ -50,8 +50,40 @@ class UsuarioModel {
       email,
       passwordHash: UsuarioModel.hashPassword(password),
       rol: 'cliente',
+      authProvider: 'local',
+      emailVerified: false,
+      avatar: '',
       telefono: telefono || '300 000 0000',
       direccion: direccion || 'Bogotá, Colombia',
+      activo: true
+    };
+  }
+
+  static validarUsuarioGoogle(googlePayload) {
+    const email = String(googlePayload?.email || '').trim().toLowerCase();
+    const googleId = String(googlePayload?.sub || '').trim();
+    const nombre = String(googlePayload?.name || email.split('@')[0] || 'Usuario Google').trim();
+    const avatar = String(googlePayload?.picture || '').trim();
+    const emailVerified = Boolean(googlePayload?.email_verified);
+
+    if (!email || !googleId) {
+      throw new AppError('El token de Google no contiene información válida de cuenta.', 401, 'INVALID_GOOGLE_TOKEN');
+    }
+    if (!emailVerified) {
+      throw new AppError('Tu cuenta de Google debe tener el correo verificado.', 403, 'UNVERIFIED_GOOGLE_EMAIL');
+    }
+
+    return {
+      nombre,
+      email,
+      googleId,
+      passwordHash: null,
+      rol: 'cliente',
+      authProvider: 'google',
+      emailVerified: true,
+      avatar,
+      telefono: '',
+      direccion: '',
       activo: true
     };
   }
@@ -63,6 +95,9 @@ class UsuarioModel {
       nombre: doc.nombre,
       email: doc.email,
       rol: ROLES_VALIDOS.includes(doc.rol) ? doc.rol : 'cliente',
+      authProvider: doc.authProvider || (doc.googleId ? 'google' : 'local'),
+      emailVerified: Boolean(doc.emailVerified),
+      avatar: doc.avatar || '',
       telefono: doc.telefono || '',
       direccion: doc.direccion || '',
       createdAt: doc.createdAt || null

@@ -643,6 +643,44 @@ dialog.modal-dialog::backdrop {
   }
 }
 
+/* Sección de verificación con Google en modal Auth */
+.google-auth-section {
+  margin-top: 16px;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.auth-divider {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1 1 0;
+  height: 1px;
+  background: var(--border-hairline);
+}
+
+.google-btn-slot {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.google-auth-note {
+  font-size: 0.76rem;
+  text-align: center;
+}
+
 /* Credenciales rápidas en modal Auth */
 .demo-credentials {
   margin-top: 16px;

@@ -59,8 +59,10 @@ export const api = {
   health: () => apiRequest('/api/health'),
 
   auth: {
+    config: () => apiRequest('/api/auth/config'),
     register: (datos) => apiRequest('/api/auth/register', { method: 'POST', body: datos }),
     login: (credenciales) => apiRequest('/api/auth/login', { method: 'POST', body: credenciales }),
+    google: (credential) => apiRequest('/api/auth/google', { method: 'POST', body: { credential } }),
     me: () => apiRequest('/api/auth/me')
   },
 

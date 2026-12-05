@@ -9,6 +9,7 @@ const env = {
   dbDriver: (process.env.DB_DRIVER || 'auto').toLowerCase(),
   mongodbUri: (process.env.MONGODB_URI || '').trim(),
   mongodbDbName: (process.env.MONGODB_DB_NAME || 'aurafresca_db').trim(),
+  googleClientId: (process.env.GOOGLE_CLIENT_ID || '').trim(),
   corsOrigin: process.env.CORS_ORIGIN || '*'
 };
 

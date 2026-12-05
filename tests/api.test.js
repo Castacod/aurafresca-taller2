@@ -209,6 +209,61 @@ test('6. Carrito bloquea productos vencidos y checkout descuenta stock y permite
   assert.equal(statusUpdate.data.data.estado, 'enviado');
 });
 
+test('8. Autenticación con Google crea cuenta nueva verificada y vincula cuentas existentes', async () => {
+  const authController = require('../src/controllers/authController');
+
+  const cfg = await jsonFetch('/api/auth/config');
+  assert.equal(cfg.status, 200);
+  assert.equal(typeof cfg.data.data.googleEnabled, 'boolean');
+
+  authController.setGoogleVerifier(async (token) => {
+    if (token === 'google-new-user-token') {
+      return {
+        sub: 'google-sub-1001',
+        email: 'nuevo.google@gmail.com',
+        name: 'Sofía Google',
+        picture: 'https://lh3.googleusercontent.com/a/default-user',
+        email_verified: true
+      };
+    }
+    if (token === 'google-existing-admin-token') {
+      return {
+        sub: 'google-sub-admin-99',
+        email: 'admin@aurafresca.co',
+        name: 'Laura Méndez (Admin)',
+        picture: 'https://lh3.googleusercontent.com/a/admin-user',
+        email_verified: true
+      };
+    }
+    throw new Error('Token inválido');
+  });
+
+  try {
+    // 1. Usuario nuevo creado automáticamente vía Google
+    const created = await jsonFetch('/api/auth/google', {
+      method: 'POST',
+      body: { credential: 'google-new-user-token' }
+    });
+    assert.equal(created.status, 201);
+    assert.equal(created.data.data.esNuevoUsuario, true);
+    assert.equal(created.data.data.usuario.authProvider, 'google');
+    assert.equal(created.data.data.usuario.emailVerified, true);
+    assert.ok(created.data.data.token);
+
+    // 2. Cuenta existente vinculada con Google preservando rol admin
+    const linked = await jsonFetch('/api/auth/google', {
+      method: 'POST',
+      body: { credential: 'google-existing-admin-token' }
+    });
+    assert.equal(linked.status, 200);
+    assert.equal(linked.data.data.esNuevoUsuario, false);
+    assert.equal(linked.data.data.usuario.rol, 'admin');
+    assert.equal(linked.data.data.usuario.authProvider, 'hybrid');
+  } finally {
+    authController.setGoogleVerifier(null);
+  }
+});
+
 test('7. Auditoría de Rúbrica: HTML5 semántico estricto y cero CSS/JS embebido', () => {
   const htmlFiles = ['index.html', 'producto.html', 'admin.html', 'cuenta.html'];
   for (const file of htmlFiles) {

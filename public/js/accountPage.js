@@ -26,9 +26,17 @@ async function cargarCuenta() {
 
   const profileEl = document.getElementById('profile-details');
   if (profileEl) {
+    const metodoAcceso =
+      store.user.authProvider === 'google'
+        ? 'Google (Verificado)'
+        : store.user.authProvider === 'hybrid'
+          ? 'Correo + Google (Verificado)'
+          : 'Correo y contraseña';
+
     profileEl.innerHTML = `
       <section class="spec-card"><dt>Nombre</dt><dd>${escapeHTML(store.user.nombre)}</dd></section>
       <section class="spec-card"><dt>Correo</dt><dd class="mono">${escapeHTML(store.user.email)}</dd></section>
+      <section class="spec-card"><dt>Método de acceso</dt><dd>${escapeHTML(metodoAcceso)}</dd></section>
       <section class="spec-card"><dt>Rol</dt><dd>${escapeHTML(store.user.rol.toUpperCase())}</dd></section>
       <section class="spec-card"><dt>Dirección</dt><dd>${escapeHTML(store.user.direccion || 'No registrada')}</dd></section>
       <section class="spec-card"><dt>Teléfono</dt><dd>${escapeHTML(store.user.telefono || 'No registrado')}</dd></section>
