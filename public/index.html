@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AuraFresca — Tienda virtual de productos perecederos con trazabilidad de caducidad en tiempo real, cadena de frío y arquitectura Cliente-Servidor MVC + DAO."
+    />
+    <title>AuraFresca — Mercado Inteligente de Perecederos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <script type="module" src="/js/catalogPage.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+    <header class="site-header">
+      <section class="container header-inner" aria-label="Barra superior de navegación">
+        <a class="brand-mark" href="/index.html" aria-label="Inicio AuraFresca">
+          <span class="brand-orb" aria-hidden="true">✦</span>
+          <span>
+            AuraFresca
+            <span class="brand-subtitle">Cadena de Frío · Perecederos</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Navegación principal">
+          <a class="nav-link" href="/index.html" aria-current="page">Catálogo</a>
+          <a class="nav-link" href="/cuenta.html">Mi Cuenta y Pedidos</a>
+          <a class="nav-link" href="/admin.html" data-admin-link hidden>Panel Administrativo</a>
+        </nav>
+
+        <section class="header-actions" aria-label="Acciones de sesión y carrito">
+          <button
+            type="button"
+            class="btn btn-icon"
+            id="btn-theme-toggle"
+            aria-label="Cambiar tema claro u oscuro"
+            title="Cambiar tema"
+          >
+            ◐
+          </button>
+
+          <button type="button" class="btn btn-secondary" id="btn-auth-open">
+            Iniciar sesión
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-primary cart-trigger"
+            id="btn-cart-open"
+            aria-label="Abrir carrito de compras"
+          >
+            <span>Carrito</span>
+            <output class="cart-badge" id="cart-count-badge" aria-live="polite">0</output>
+          </button>
+        </section>
+      </section>
+    </header>
+
+    <main id="contenido-principal">
+      <section class="hero-section" aria-labelledby="hero-heading">
+        <canvas
+          class="hero-canvas"
+          id="antigravity-canvas"
+          aria-hidden="true"
+        ></canvas>
+
+        <section class="container hero-content">
+          <header>
+            <p class="hero-eyebrow">
+              <span class="sem-dot" aria-hidden="true"></span>
+              Telemetría de Frescura en Tiempo Real · JSON REST API
+            </p>
+            <h1 class="hero-title" id="hero-heading">
+              Perecederos con <span class="gradient-text">precisión semiótica</span> y frescura verificable.
+            </h1>
+            <p class="hero-lead">
+              Cada fruta, lácteo, proteína y fermento se sincroniza directamente con nuestro inventario en la nube, mostrando vida útil restante, temperatura de conservación y stock exacto antes de añadirlo a tu pedido.
+            </p>
+            <nav class="hero-cta-group" aria-label="Accesos rápidos">
+              <a class="btn btn-primary" href="#catalogo-dinamico">Explorar catálogo</a>
+              <a class="btn btn-secondary" href="/admin.html">Ir al Panel Admin</a>
+            </nav>
+          </header>
+
+          <aside class="semiotic-legend-card" aria-labelledby="legend-title">
+            <h2 id="legend-title">Guía Semiótica de Frescura</h2>
+            <p class="text-secondary">
+              Lectura inmediata por color, indicador textual y medidor nativo de vida útil:
+            </p>
+            <ul class="legend-list">
+              <li class="legend-item">
+                <span class="sem-badge" data-freshness="optimo">
+                  <span class="sem-dot" aria-hidden="true"></span>
+                  Óptimo · &gt; 7 días
+                </span>
+                <span class="text-muted">Máxima vida útil</span>
+              </li>
+              <li class="legend-item">
+                <span class="sem-badge" data-freshness="proximo">
+                  <span class="sem-dot" aria-hidden="true"></span>
+                  Pronto · 4–7 días
+                </span>
+                <span class="text-muted">Consumo semanal</span>
+              </li>
+              <li class="legend-item">
+                <span class="sem-badge" data-freshness="critico">
+                  <span class="sem-dot" aria-hidden="true"></span>
+                  Urgente · 1–3 días
+                </span>
+                <span class="text-muted">Consumo inmediato</span>
+              </li>
+              <li class="legend-item">
+                <span class="sem-badge" data-freshness="vencido">
+                  <span class="sem-dot" aria-hidden="true"></span>
+                  Vencido · Bloqueado
+                </span>
+                <span class="text-muted">Retirado de venta</span>
+              </li>
+            </ul>
+          </aside>
+        </section>
+      </section>
+
+      <section class="catalog-section container" id="catalogo-dinamico" aria-labelledby="catalogo-title">
+        <header class="section-header">
+          <hgroup>
+            <h2 id="catalogo-title">Catálogo Dinámico de Perecederos</h2>
+            <p class="text-secondary">
+              Datos obtenidos en tiempo real desde la base de datos mediante JSON.
+            </p>
+          </hgroup>
+          <p class="mono text-muted">
+            Mostrando <output id="catalog-result-count">0</output> productos
+          </p>
+        </header>
+
+        <nav
+          class="category-pills"
+          id="category-pills"
+          aria-label="Filtrar por categoría de producto"
+        >
+          <button type="button" class="pill-btn" data-category="todas" aria-pressed="true">
+            Todas
+          </button>
+        </nav>
+
+        <search aria-label="Filtros avanzados del catálogo">
+          <form class="filters-panel" id="catalog-filters-form">
+            <p class="field">
+              <label for="filter-search">Buscar producto, SKU u origen</label>
+              <input
+                class="input"
+                type="search"
+                id="filter-search"
+                name="q"
+                placeholder="Ej. aguacate, salmón, burrata, Antioquia..."
+                autocomplete="off"
+              />
+            </p>
+
+            <p class="field">
+              <label for="filter-freshness">Estado de caducidad</label>
+              <select class="select" id="filter-freshness" name="estadoCaducidad">
+                <option value="todos">Todos los estados</option>
+                <option value="optimo">Óptimo (&gt; 7 días)</option>
+                <option value="proximo">Pronto (4–7 días)</option>
+                <option value="critico">Urgente (1–3 días)</option>
+                <option value="vencido">Vencidos</option>
+              </select>
+            </p>
+
+            <p class="field">
+              <label for="filter-cold">Cadena de frío</label>
+              <select class="select" id="filter-cold" name="cadenaFrio">
+                <option value="todas">Todas</option>
+                <option value="refrigerado">Refrigerado (0°C–6°C)</option>
+                <option value="ambiente">Ambiente fresco</option>
+                <option value="congelado">Congelado (-18°C)</option>
+              </select>
+            </p>
+
+            <p class="field">
+              <label for="filter-sort">Ordenar por</label>
+              <select class="select" id="filter-sort" name="ordenar">
+                <option value="destacados">Destacados</option>
+                <option value="caducidad_asc">Caducidad más próxima</option>
+                <option value="precio_asc">Precio: menor a mayor</option>
+                <option value="precio_desc">Precio: mayor a menor</option>
+                <option value="nombre_asc">Nombre (A–Z)</option>
+              </select>
+            </p>
+
+            <label class="checkbox-pill" for="filter-available">
+              <input type="checkbox" id="filter-available" name="soloDisponibles" />
+              <span>Solo disponibles</span>
+            </label>
+
+            <button type="button" class="btn btn-ghost" id="btn-reset-filters">
+              Limpiar
+            </button>
+          </form>
+        </search>
+
+        <section
+          class="catalog-grid"
+          id="catalog-grid"
+          aria-live="polite"
+          aria-busy="true"
+          aria-label="Listado de productos perecederos"
+        >
+          <p class="text-muted">Cargando catálogo en tiempo real...</p>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <section class="container">
+        <section class="footer-grid" aria-label="Información institucional y enlaces">
+          <article>
+            <h3>AuraFresca · Taller II</h3>
+            <p class="text-secondary">
+              Plataforma Cliente-Servidor para gestión y comercio de productos perecederos. Construida con HTML5 semántico estricto, CSS modular, JavaScript ES Modules, Express MVC y capa DAO sobre MongoDB.
+            </p>
+          </article>
+
+          <nav aria-label="Navegación del cliente">
+            <h4>Módulo Público</h4>
+            <ul class="footer-list">
+              <li><a href="/index.html">Catálogo Dinámico</a></li>
+              <li><a href="/cuenta.html">Mi Cuenta e Historial</a></li>
+              <li><a href="/api/health" target="_blank" rel="noopener">Estado JSON de la API</a></li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Navegación administrativa">
+            <h4>Gestión Interna</h4>
+            <ul class="footer-list">
+              <li><a href="/admin.html">Dashboard Organizacional</a></li>
+              <li><a href="/admin.html#inventario">CRUD de Inventario</a></li>
+              <li><a href="/admin.html#pedidos">Revisión de Pedidos</a></li>
+            </ul>
+          </nav>
+        </section>
+
+        <section class="footer-bottom">
+          <p>© 2026 AuraFresca — Proyecto Final Taller II (Arquitectura MVC + DAO).</p>
+          <p class="mono" id="footer-db-status">API REST · JSON Exclusivo</p>
+        </section>
+      </section>
+    </footer>
+
+    <!-- Drawer lateral del Carrito de Compras -->
+    <section class="cart-backdrop" id="cart-backdrop" hidden aria-hidden="true"></section>
+    <aside
+      class="cart-drawer"
+      id="cart-drawer"
+      aria-label="Carrito de compras"
+      aria-hidden="true"
+    >
+      <header class="cart-header">
+        <h2>Tu Carrito</h2>
+        <button type="button" class="btn btn-icon" id="btn-cart-close" aria-label="Cerrar carrito">
+          ✕
+        </button>
+      </header>
+
+      <section class="cart-shipping-banner" aria-label="Progreso para envío refrigerado gratis">
+        <p id="cart-shipping-msg">Envío refrigerado gratis en pedidos desde $90.000</p>
+        <progress
+          class="shipping-progress"
+          id="cart-shipping-progress"
+          value="0"
+          max="90000"
+        ></progress>
+      </section>
+
+      <section class="cart-items" id="cart-items-list" aria-live="polite"></section>
+
+      <footer class="cart-footer">
+        <p class="summary-row">
+          <span>Subtotal</span>
+          <output class="mono" id="cart-subtotal">$0</output>
+        </p>
+        <p class="summary-row">
+          <span>Envío en cadena de frío</span>
+          <output class="mono" id="cart-shipping">$0</output>
+        </p>
+        <p class="summary-row summary-total">
+          <span>Total estimado</span>
+          <output class="mono" id="cart-total">$0</output>
+        </p>
+        <button type="button" class="btn btn-accent" id="btn-open-checkout" disabled>
+          Finalizar compra
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-cart-clear" disabled>
+          Vaciar carrito
+        </button>
+      </footer>
+    </aside>
+
+    <!-- Modal de Autenticación (Login / Registro) -->
+    <dialog class="modal-dialog" id="auth-dialog" aria-labelledby="auth-dialog-title">
+      <header class="modal-header">
+        <h2 id="auth-dialog-title">Acceso a AuraFresca</h2>
+        <button type="button" class="btn btn-icon" data-close-dialog="auth-dialog" aria-label="Cerrar">
+          ✕
+        </button>
+      </header>
+
+      <section class="modal-body">
+        <nav class="tab-bar" role="tablist" aria-label="Modo de acceso">
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-login"
+            aria-selected="true"
+            aria-controls="panel-login"
+          >
+            Iniciar sesión
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            id="tab-register"
+            aria-selected="false"
+            aria-controls="panel-register"
+          >
+            Crear cuenta
+          </button>
+        </nav>
+
+        <form class="form-stack" id="form-login" aria-labelledby="tab-login">
+          <p class="field">
+            <label for="login-email">Correo electrónico</label>
+            <input class="input" type="email" id="login-email" name="email" required />
+          </p>
+          <p class="field">
+            <label for="login-password">Contraseña</label>
+            <input class="input" type="password" id="login-password" name="password" required />
+          </p>
+          <button type="submit" class="btn btn-primary">Ingresar</button>
+        </form>
+
+        <form class="form-stack" id="form-register" aria-labelledby="tab-register" hidden>
+          <p class="field">
+            <label for="reg-nombre">Nombre completo</label>
+            <input class="input" type="text" id="reg-nombre" name="nombre" required minlength="2" />
+          </p>
+          <p class="field">
+            <label for="reg-email">Correo electrónico</label>
+            <input class="input" type="email" id="reg-email" name="email" required />
+          </p>
+          <p class="field">
+            <label for="reg-password">Contraseña (mín. 6 caracteres)</label>
+            <input class="input" type="password" id="reg-password" name="password" required minlength="6" />
+          </p>
+          <section class="form-grid-2">
+            <p class="field">
+              <label for="reg-telefono">Teléfono</label>
+              <input class="input" type="tel" id="reg-telefono" name="telefono" placeholder="315 000 0000" />
+            </p>
+            <p class="field">
+              <label for="reg-direccion">Dirección de entrega</label>
+              <input class="input" type="text" id="reg-direccion" name="direccion" placeholder="Calle 100 #15-20" />
+            </p>
+          </section>
+          <button type="submit" class="btn btn-accent">Crear cuenta de cliente</button>
+        </form>
+
+        <aside class="demo-credentials" aria-label="Credenciales de prueba para revisión">
+          <strong>Credenciales activas de prueba (Evaluación):</strong>
+          <p class="mono">Cliente: cliente@aurafresca.co / Cliente2026*</p>
+          <p class="mono">Admin: admin@aurafresca.co / Admin2026*</p>
+          <section class="demo-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-fill-cliente">
+              Usar Cliente
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-fill-admin">
+              Usar Administrador
+            </button>
+          </section>
+        </aside>
+      </section>
+    </dialog>
+
+    <!-- Modal de Finalización de Compra (Simulacro de Pago) -->
+    <dialog class="modal-dialog" id="checkout-dialog" aria-labelledby="checkout-dialog-title">
+      <header class="modal-header">
+        <h2 id="checkout-dialog-title">Confirmar Pedido Refrigerado</h2>
+        <button type="button" class="btn btn-icon" data-close-dialog="checkout-dialog" aria-label="Cerrar">
+          ✕
+        </button>
+      </header>
+
+      <form id="form-checkout">
+        <section class="modal-body form-stack">
+          <fieldset class="form-group">
+            <legend>Datos de entrega</legend>
+            <p class="field">
+              <label for="chk-direccion">Dirección exacta</label>
+              <input class="input" type="text" id="chk-direccion" name="direccion" required minlength="6" />
+            </p>
+            <section class="form-grid-2">
+              <p class="field">
+                <label for="chk-ciudad">Ciudad</label>
+                <input class="input" type="text" id="chk-ciudad" name="ciudad" value="Bogotá" required />
+              </p>
+              <p class="field">
+                <label for="chk-telefono">Teléfono de contacto</label>
+                <input class="input" type="tel" id="chk-telefono" name="telefono" required minlength="7" />
+              </p>
+            </section>
+            <p class="field">
+              <label for="chk-notas">Instrucciones de entrega (opcional)</label>
+              <textarea
+                class="textarea"
+                id="chk-notas"
+                name="notas"
+                placeholder="Ej. Entregar en recepción con bolsa isotérmica"
+              ></textarea>
+            </p>
+          </fieldset>
+
+          <fieldset class="form-group">
+            <legend>Simulación de método de pago</legend>
+            <p class="field">
+              <label for="chk-metodo">Método de pago</label>
+              <select class="select" id="chk-metodo" name="metodoPago">
+                <option value="tarjeta">Tarjeta de crédito / débito (Simulado)</option>
+                <option value="pse">Transferencia PSE (Simulado)</option>
+                <option value="contraentrega">Pago contraentrega</option>
+              </select>
+            </p>
+            <p class="summary-row summary-total">
+              <span>Total a pagar</span>
+              <output class="mono" id="checkout-total-output">$0</output>
+            </p>
+          </fieldset>
+        </section>
+
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-dialog="checkout-dialog">
+            Cancelar
+          </button>
+          <button type="submit" class="btn btn-accent">Confirmar y generar pedido</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <section class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></section>
+  </body>
+</html>

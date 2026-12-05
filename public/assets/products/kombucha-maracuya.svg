@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
+  <defs>
+    <radialGradient id="bgk" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amber" x1="126" y1="68" x2="196" y2="202" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="60%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="160" cy="126" rx="112" ry="86" fill="url(#bgk)"/>
+  <ellipse cx="160" cy="206" rx="48" ry="10" fill="#0f172a" fill-opacity="0.1"/>
+  <rect x="142" y="34" width="36" height="16" rx="5" fill="#78350f"/>
+  <path d="M144 50 H176 V70 L196 96 V186 C196 196 188 202 178 202 H142 C132 202 124 196 124 186 V96 L144 70 Z" fill="url(#amber)" stroke="#f59e0b" stroke-width="2.5"/>
+  <!-- Burbujas probióticas -->
+  <circle cx="148" cy="100" r="4" fill="#fef3c7" fill-opacity="0.8"/>
+  <circle cx="172" cy="112" r="3" fill="#fef3c7" fill-opacity="0.8"/>
+  <circle cx="156" cy="84" r="3.5" fill="#fef3c7" fill-opacity="0.8"/>
+  <rect x="132" y="122" width="56" height="48" rx="10" fill="#0f172a"/>
+  <circle cx="160" cy="146" r="12" fill="#fbbf24"/>
+</svg>

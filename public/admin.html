@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Panel administrativo de AuraFresca: Dashboard organizacional, CRUD completo de inventario perecedero, alertas de stock mínimo, caducidad y revisión de pedidos."
+    />
+    <title>Panel Administrativo — AuraFresca</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <script type="module" src="/js/adminPage.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al panel administrativo</a>
+
+    <header class="site-header">
+      <section class="container header-inner" aria-label="Barra superior administrativa">
+        <a class="brand-mark" href="/index.html" aria-label="Volver a tienda AuraFresca">
+          <span class="brand-orb" aria-hidden="true">✦</span>
+          <span>
+            AuraFresca
+            <span class="brand-subtitle">Consola Administrativa</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Navegación principal">
+          <a class="nav-link" href="/index.html">Ver Tienda</a>
+          <a class="nav-link" href="/cuenta.html">Mi Cuenta</a>
+          <a class="nav-link" href="/admin.html" aria-current="page">Panel Admin</a>
+        </nav>
+
+        <section class="header-actions">
+          <button type="button" class="btn btn-icon" id="btn-theme-toggle" aria-label="Cambiar tema">
+            ◐
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-auth-open">
+            Iniciar sesión
+          </button>
+        </section>
+      </section>
+    </header>
+
+    <main id="contenido-principal">
+      <section class="admin-header-band">
+        <section class="container admin-header-row">
+          <hgroup>
+            <h1>Dashboard Organizacional &amp; Inventario</h1>
+            <p class="text-secondary">
+              Control en tiempo real de stock mínimo, fechas de caducidad, CRUD de perecederos y pedidos.
+            </p>
+          </hgroup>
+
+          <section class="header-actions">
+            <button type="button" class="btn btn-secondary" id="btn-refresh-admin">
+              Actualizar métricas
+            </button>
+            <button type="button" class="btn btn-accent" id="btn-new-product" hidden>
+              + Nuevo producto
+            </button>
+          </section>
+        </section>
+      </section>
+
+      <!-- Aviso de acceso restringido cuando no hay sesión de administrador -->
+      <section class="container catalog-section" id="admin-guard" hidden>
+        <article class="empty-state">
+          <h2>Acceso reservado al Rol Administrador</h2>
+          <p class="text-secondary">
+            Inicia sesión con las credenciales de administrador para gestionar el inventario de perecederos, visualizar alertas automáticas y revisar pedidos.
+          </p>
+          <p class="mono">admin@aurafresca.co / Admin2026*</p>
+          <button type="button" class="btn btn-primary" id="btn-admin-login-prompt">
+            Iniciar sesión como Administrador
+          </button>
+        </article>
+      </section>
+
+      <!-- Contenido real del Panel Administrativo -->
+      <section class="container" id="admin-workspace" hidden>
+        <!-- KPIs del Dashboard Organizacional -->
+        <section class="kpi-grid" id="admin-kpi-grid" aria-label="Indicadores clave del negocio">
+          <article class="kpi-card">
+            <span class="kpi-label">Productos activos</span>
+            <output class="kpi-value" id="kpi-activos">0</output>
+            <span class="kpi-sub" id="kpi-unidades">0 unidades en bodega</span>
+          </article>
+
+          <article class="kpi-card">
+            <span class="kpi-label">Valor del inventario</span>
+            <output class="kpi-value mono" id="kpi-valor">$0</output>
+            <span class="kpi-sub" id="kpi-driver">Motor DAO activo</span>
+          </article>
+
+          <article class="kpi-card" id="kpi-card-stock">
+            <span class="kpi-label">Alertas de stock mínimo</span>
+            <output class="kpi-value" id="kpi-alertas-stock">0</output>
+            <span class="kpi-sub">Requieren reposición inmediata</span>
+          </article>
+
+          <article class="kpi-card" id="kpi-card-caducidad">
+            <span class="kpi-label">Alertas de caducidad</span>
+            <output class="kpi-value" id="kpi-alertas-caducidad">0</output>
+            <span class="kpi-sub" id="kpi-ingresos">Ingresos: $0</span>
+          </article>
+        </section>
+
+        <!-- Gráfica Interactiva + Centro de Alertas Automáticas -->
+        <section class="admin-panels-grid" aria-label="Analítica visual y centro de alertas">
+          <article class="panel-card">
+            <header class="panel-head">
+              <h2>Unidades por Categoría</h2>
+              <span class="mono text-muted">Canvas analítico en tiempo real</span>
+            </header>
+            <figure>
+              <canvas
+                class="chart-canvas"
+                id="inventory-chart"
+                width="640"
+                height="240"
+                aria-label="Gráfico de barras de unidades disponibles por categoría"
+              ></canvas>
+              <figcaption class="text-muted">
+                Distribución activa del inventario perecedero agrupada por categoría.
+              </figcaption>
+            </figure>
+          </article>
+
+          <aside class="panel-card" aria-labelledby="alerts-heading">
+            <header class="panel-head">
+              <h2 id="alerts-heading">Centro de Alertas Automáticas</h2>
+              <nav class="tab-bar" role="tablist" aria-label="Tipo de alerta">
+                <button
+                  type="button"
+                  class="tab-btn"
+                  role="tab"
+                  id="tab-alert-stock"
+                  aria-selected="true"
+                >
+                  Stock mínimo
+                </button>
+                <button
+                  type="button"
+                  class="tab-btn"
+                  role="tab"
+                  id="tab-alert-expiry"
+                  aria-selected="false"
+                >
+                  Caducidad
+                </button>
+              </nav>
+            </header>
+            <section class="alerts-list" id="admin-alerts-list" aria-live="polite"></section>
+          </aside>
+        </section>
+
+        <!-- Navegación entre Inventario CRUD y Revisión de Pedidos -->
+        <section class="panel-card" id="inventario">
+          <header class="panel-head">
+            <nav class="tab-bar" role="tablist" aria-label="Módulos de gestión">
+              <button
+                type="button"
+                class="tab-btn"
+                role="tab"
+                id="tab-mod-inventario"
+                aria-selected="true"
+                aria-controls="section-inventario"
+              >
+                CRUD de Inventario
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                role="tab"
+                id="tab-mod-pedidos"
+                aria-selected="false"
+                aria-controls="section-pedidos"
+              >
+                Revisión de Pedidos
+              </button>
+            </nav>
+
+            <search id="admin-search-wrap" aria-label="Filtrar tabla de inventario">
+              <input
+                class="input"
+                type="search"
+                id="admin-inventory-search"
+                placeholder="Filtrar inventario por nombre o SKU..."
+              />
+            </search>
+          </header>
+
+          <!-- Módulo CRUD Inventario -->
+          <section id="section-inventario" role="tabpanel" aria-labelledby="tab-mod-inventario">
+            <section class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Producto</th>
+                    <th scope="col">Categoría</th>
+                    <th scope="col">Precio</th>
+                    <th scope="col">Stock / Mínimo</th>
+                    <th scope="col">Caducidad</th>
+                    <th scope="col">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-inventory-tbody"></tbody>
+              </table>
+            </section>
+          </section>
+
+          <!-- Módulo Revisión de Pedidos -->
+          <section id="section-pedidos" role="tabpanel" aria-labelledby="tab-mod-pedidos" hidden>
+            <section class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Código</th>
+                    <th scope="col">Cliente</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Artículos</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-tbody"></tbody>
+              </table>
+            </section>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <section class="container footer-bottom">
+        <p>© 2026 AuraFresca — Módulo Administrativo (CRUD + Alertas de Perecederos).</p>
+        <a href="/index.html">Volver al catálogo público</a>
+      </section>
+    </footer>
+
+    <!-- Modal CRUD de Producto Perecedero -->
+    <dialog class="modal-dialog modal-wide" id="product-dialog" aria-labelledby="product-dialog-title">
+      <header class="modal-header">
+        <h2 id="product-dialog-title">Nuevo Producto Perecedero</h2>
+        <button type="button" class="btn btn-icon" data-close-dialog="product-dialog" aria-label="Cerrar">
+          ✕
+        </button>
+      </header>
+
+      <form id="form-product">
+        <input type="hidden" id="prod-id" name="id" />
+        <section class="modal-body form-stack">
+          <section class="form-grid-2">
+            <p class="field">
+              <label for="prod-nombre">Nombre del producto</label>
+              <input class="input" type="text" id="prod-nombre" name="nombre" required minlength="3" />
+            </p>
+            <p class="field">
+              <label for="prod-sku">SKU / Código único</label>
+              <input class="input mono" type="text" id="prod-sku" name="sku" required placeholder="AF-FRU-099" />
+            </p>
+          </section>
+
+          <section class="form-grid-2">
+            <p class="field">
+              <label for="prod-categoria">Categoría</label>
+              <select class="select" id="prod-categoria" name="categoria" required>
+                <option value="Frutas y Verduras">Frutas y Verduras</option>
+                <option value="Lácteos y Huevos">Lácteos y Huevos</option>
+                <option value="Panadería Artesanal">Panadería Artesanal</option>
+                <option value="Carnes y Proteínas">Carnes y Proteínas</option>
+                <option value="Bebidas Frescas">Bebidas Frescas</option>
+                <option value="Delicatessen">Delicatessen</option>
+              </select>
+            </p>
+            <p class="field">
+              <label for="prod-precio">Precio (COP)</label>
+              <input class="input mono" type="number" id="prod-precio" name="precio" min="100" step="100" required />
+            </p>
+          </section>
+
+          <section class="form-grid-2">
+            <p class="field">
+              <label for="prod-stock">Stock actual</label>
+              <input class="input mono" type="number" id="prod-stock" name="stock" min="0" required />
+            </p>
+            <p class="field">
+              <label for="prod-stock-min">Stock mínimo (umbral de alerta)</label>
+              <input class="input mono" type="number" id="prod-stock-min" name="stock_minimo" min="1" value="6" required />
+            </p>
+          </section>
+
+          <section class="form-grid-2">
+            <p class="field">
+              <label for="prod-caducidad">Fecha de caducidad</label>
+              <input class="input mono" type="date" id="prod-caducidad" name="fecha_caducidad" required />
+            </p>
+            <p class="field">
+              <label for="prod-cadena">Cadena de frío</label>
+              <select class="select" id="prod-cadena" name="cadena_frio">
+                <option value="refrigerado">Refrigerado (0°C – 6°C)</option>
+                <option value="ambiente">Ambiente fresco (12°C – 20°C)</option>
+                <option value="congelado">Congelado (-18°C)</option>
+              </select>
+            </p>
+          </section>
+
+          <section class="form-grid-2">
+            <p class="field">
+              <label for="prod-temp">Temperatura de conservación</label>
+              <input class="input" type="text" id="prod-temp" name="temperatura_conservacion" value="2°C – 4°C" />
+            </p>
+            <p class="field">
+              <label for="prod-presentacion">Presentación / Peso</label>
+              <input class="input" type="text" id="prod-presentacion" name="presentacion" value="500 g" />
+            </p>
+          </section>
+
+          <section class="form-grid-2">
+            <p class="field">
+              <label for="prod-lote">Número de lote</label>
+              <input class="input mono" type="text" id="prod-lote" name="lote" placeholder="LOT-2026-101" />
+            </p>
+            <p class="field">
+              <label for="prod-origen">Origen / Productor</label>
+              <input class="input" type="text" id="prod-origen" name="origen" placeholder="Sabana de Bogotá" />
+            </p>
+          </section>
+
+          <p class="field">
+            <label for="prod-descripcion">Descripción técnica</label>
+            <textarea class="textarea" id="prod-descripcion" name="descripcion" required minlength="10"></textarea>
+          </p>
+
+          <fieldset class="form-group">
+            <legend>Imagen del producto (URL o galería local)</legend>
+            <p class="field">
+              <label for="prod-imagen">Ruta o URL de imagen</label>
+              <input
+                class="input mono"
+                type="text"
+                id="prod-imagen"
+                name="imagen"
+                value="/assets/products/aguacate-hass.svg"
+                required
+              />
+            </p>
+            <section class="preset-gallery" id="preset-image-gallery" aria-label="Seleccionar ilustración rápida"></section>
+          </fieldset>
+        </section>
+
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-dialog="product-dialog">Cancelar</button>
+          <button type="submit" class="btn btn-accent">Guardar producto</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- Modal de Autenticación compartido -->
+    <dialog class="modal-dialog" id="auth-dialog" aria-labelledby="auth-dialog-title">
+      <header class="modal-header">
+        <h2 id="auth-dialog-title">Acceso a AuraFresca</h2>
+        <button type="button" class="btn btn-icon" data-close-dialog="auth-dialog" aria-label="Cerrar">✕</button>
+      </header>
+      <section class="modal-body">
+        <nav class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn" role="tab" id="tab-login" aria-selected="true">Iniciar sesión</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-register" aria-selected="false">Crear cuenta</button>
+        </nav>
+        <form class="form-stack" id="form-login">
+          <p class="field"><label for="login-email">Correo electrónico</label><input class="input" type="email" id="login-email" name="email" required /></p>
+          <p class="field"><label for="login-password">Contraseña</label><input class="input" type="password" id="login-password" name="password" required /></p>
+          <button type="submit" class="btn btn-primary">Ingresar</button>
+        </form>
+        <form class="form-stack" id="form-register" hidden>
+          <p class="field"><label for="reg-nombre">Nombre completo</label><input class="input" type="text" id="reg-nombre" name="nombre" required minlength="2" /></p>
+          <p class="field"><label for="reg-email">Correo</label><input class="input" type="email" id="reg-email" name="email" required /></p>
+          <p class="field"><label for="reg-password">Contraseña</label><input class="input" type="password" id="reg-password" name="password" required minlength="6" /></p>
+          <button type="submit" class="btn btn-accent">Crear cuenta</button>
+        </form>
+        <aside class="demo-credentials">
+          <strong>Credenciales activas de prueba:</strong>
+          <p class="mono">Admin: admin@aurafresca.co / Admin2026*</p>
+          <section class="demo-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-fill-admin">Autocompletar Admin</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-fill-cliente">Autocompletar Cliente</button>
+          </section>
+        </aside>
+      </section>
+    </dialog>
+
+    <section class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></section>
+  </body>
+</html>

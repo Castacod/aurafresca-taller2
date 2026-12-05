@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
+  <defs>
+    <radialGradient id="bgc" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pack" x1="80" y1="68" x2="240" y2="188" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#c7d2fe"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="160" cy="128" rx="115" ry="84" fill="url(#bgc)"/>
+  <!-- Empaque térmico IQF -->
+  <rect x="78" y="64" width="164" height="122" rx="22" fill="url(#pack)" stroke="#6366f1" stroke-width="2.5"/>
+  <!-- Corte de pechuga -->
+  <path d="M110 132 C108 102 142 86 182 94 C210 100 220 124 206 146 C192 166 112 162 110 132Z" fill="#fde68a" stroke="#f59e0b" stroke-width="2"/>
+  <!-- Insignia congelación IQF -->
+  <circle cx="220" cy="78" r="20" fill="#4338ca"/>
+  <path d="M220 66 V90 M208 78 H232 M212 70 L228 86 M228 70 L212 86" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

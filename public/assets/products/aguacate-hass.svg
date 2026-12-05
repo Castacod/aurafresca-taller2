@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
+  <defs>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="skin" x1="80" y1="30" x2="220" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#052e16"/>
+    </linearGradient>
+    <linearGradient id="pulp" x1="115" y1="52" x2="210" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#bef264"/>
+      <stop offset="65%" stop-color="#84cc16"/>
+      <stop offset="100%" stop-color="#4d7c0f"/>
+    </linearGradient>
+    <radialGradient id="pit" cx="42%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="160" cy="128" rx="115" ry="88" fill="url(#halo)"/>
+  <ellipse cx="160" cy="204" rx="68" ry="12" fill="#0f172a" fill-opacity="0.1"/>
+  <!-- Aguacate entero detrás -->
+  <path d="M108 54 C90 88 78 128 88 164 C97 195 135 202 154 185 C172 169 162 100 144 62 C135 43 116 40 108 54Z" fill="url(#skin)"/>
+  <!-- Mitad frontal -->
+  <path d="M168 42 C142 42 126 78 121 118 C115 162 138 198 176 198 C214 198 232 160 223 116 C215 76 196 42 168 42Z" fill="url(#skin)"/>
+  <path d="M169 52 C148 52 135 83 131 118 C126 156 145 188 176 188 C207 188 221 154 214 117 C207 82 191 52 169 52Z" fill="url(#pulp)"/>
+  <ellipse cx="174" cy="144" rx="28" ry="33" fill="url(#pit)"/>
+  <ellipse cx="165" cy="133" rx="8" ry="11" fill="#fde68a" fill-opacity="0.35"/>
+  <!-- Hoja botánica -->
+  <path d="M196 44 C216 26 244 28 248 44 C232 58 208 58 196 44Z" fill="#10b981"/>
+  <path d="M198 44 L236 40" stroke="#ecfdf5" stroke-width="2" stroke-linecap="round"/>
+</svg>

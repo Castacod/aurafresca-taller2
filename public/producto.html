@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ficha técnica detallada, frescura y trazabilidad de cadena de frío de productos perecederos en AuraFresca."
+    />
+    <title>Detalle de Producto — AuraFresca</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/pages.css" />
+    <script type="module" src="/js/productPage.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al detalle del producto</a>
+
+    <header class="site-header">
+      <section class="container header-inner" aria-label="Barra superior de navegación">
+        <a class="brand-mark" href="/index.html" aria-label="Inicio AuraFresca">
+          <span class="brand-orb" aria-hidden="true">✦</span>
+          <span>
+            AuraFresca
+            <span class="brand-subtitle">Cadena de Frío · Perecederos</span>
+          </span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Navegación principal">
+          <a class="nav-link" href="/index.html">Catálogo</a>
+          <a class="nav-link" href="/cuenta.html">Mi Cuenta y Pedidos</a>
+          <a class="nav-link" href="/admin.html" data-admin-link hidden>Panel Administrativo</a>
+        </nav>
+
+        <section class="header-actions" aria-label="Acciones de sesión y carrito">
+          <button type="button" class="btn btn-icon" id="btn-theme-toggle" aria-label="Cambiar tema">
+            ◐
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-auth-open">
+            Iniciar sesión
+          </button>
+          <button type="button" class="btn btn-primary cart-trigger" id="btn-cart-open" aria-label="Abrir carrito">
+            <span>Carrito</span>
+            <output class="cart-badge" id="cart-count-badge" aria-live="polite">0</output>
+          </button>
+        </section>
+      </section>
+    </header>
+
+    <main id="contenido-principal" class="container">
+      <nav class="breadcrumb-nav" aria-label="Ruta de navegación">
+        <ol>
+          <li><a href="/index.html">Catálogo</a></li>
+          <li id="breadcrumb-category">Perecederos</li>
+          <li aria-current="page" id="breadcrumb-product">Cargando...</li>
+        </ol>
+      </nav>
+
+      <article id="product-detail-container" aria-live="polite" aria-busy="true">
+        <p class="text-muted">Consultando ficha técnica del producto...</p>
+      </article>
+
+      <section class="catalog-section" aria-labelledby="related-heading">
+        <header class="section-header">
+          <h2 id="related-heading">Otros perecederos de la misma categoría</h2>
+          <a class="btn btn-ghost" href="/index.html">Volver al catálogo completo</a>
+        </header>
+        <section class="catalog-grid" id="related-products-grid"></section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <section class="container">
+        <section class="footer-bottom">
+          <p>© 2026 AuraFresca — Detalle de Producto y Especificaciones Técnicas.</p>
+          <a href="/index.html">Regresar al catálogo</a>
+        </section>
+      </section>
+    </footer>
+
+    <!-- Drawer del Carrito y Modales compartidos -->
+    <section class="cart-backdrop" id="cart-backdrop" hidden aria-hidden="true"></section>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Carrito de compras" aria-hidden="true">
+      <header class="cart-header">
+        <h2>Tu Carrito</h2>
+        <button type="button" class="btn btn-icon" id="btn-cart-close" aria-label="Cerrar carrito">✕</button>
+      </header>
+      <section class="cart-shipping-banner">
+        <p id="cart-shipping-msg">Envío refrigerado gratis en pedidos desde $90.000</p>
+        <progress class="shipping-progress" id="cart-shipping-progress" value="0" max="90000"></progress>
+      </section>
+      <section class="cart-items" id="cart-items-list" aria-live="polite"></section>
+      <footer class="cart-footer">
+        <p class="summary-row"><span>Subtotal</span><output class="mono" id="cart-subtotal">$0</output></p>
+        <p class="summary-row"><span>Envío en cadena de frío</span><output class="mono" id="cart-shipping">$0</output></p>
+        <p class="summary-row summary-total"><span>Total estimado</span><output class="mono" id="cart-total">$0</output></p>
+        <button type="button" class="btn btn-accent" id="btn-open-checkout" disabled>Finalizar compra</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-cart-clear" disabled>Vaciar carrito</button>
+      </footer>
+    </aside>
+
+    <dialog class="modal-dialog" id="auth-dialog" aria-labelledby="auth-dialog-title">
+      <header class="modal-header">
+        <h2 id="auth-dialog-title">Acceso a AuraFresca</h2>
+        <button type="button" class="btn btn-icon" data-close-dialog="auth-dialog" aria-label="Cerrar">✕</button>
+      </header>
+      <section class="modal-body">
+        <nav class="tab-bar" role="tablist">
+          <button type="button" class="tab-btn" role="tab" id="tab-login" aria-selected="true">Iniciar sesión</button>
+          <button type="button" class="tab-btn" role="tab" id="tab-register" aria-selected="false">Crear cuenta</button>
+        </nav>
+        <form class="form-stack" id="form-login">
+          <p class="field"><label for="login-email">Correo electrónico</label><input class="input" type="email" id="login-email" name="email" required /></p>
+          <p class="field"><label for="login-password">Contraseña</label><input class="input" type="password" id="login-password" name="password" required /></p>
+          <button type="submit" class="btn btn-primary">Ingresar</button>
+        </form>
+        <form class="form-stack" id="form-register" hidden>
+          <p class="field"><label for="reg-nombre">Nombre completo</label><input class="input" type="text" id="reg-nombre" name="nombre" required minlength="2" /></p>
+          <p class="field"><label for="reg-email">Correo electrónico</label><input class="input" type="email" id="reg-email" name="email" required /></p>
+          <p class="field"><label for="reg-password">Contraseña</label><input class="input" type="password" id="reg-password" name="password" required minlength="6" /></p>
+          <section class="form-grid-2">
+            <p class="field"><label for="reg-telefono">Teléfono</label><input class="input" type="tel" id="reg-telefono" name="telefono" /></p>
+            <p class="field"><label for="reg-direccion">Dirección</label><input class="input" type="text" id="reg-direccion" name="direccion" /></p>
+          </section>
+          <button type="submit" class="btn btn-accent">Crear cuenta</button>
+        </form>
+        <aside class="demo-credentials">
+          <strong>Credenciales de prueba:</strong>
+          <section class="demo-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-fill-cliente">Usar Cliente</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-fill-admin">Usar Admin</button>
+          </section>
+        </aside>
+      </section>
+    </dialog>
+
+    <dialog class="modal-dialog" id="checkout-dialog" aria-labelledby="checkout-dialog-title">
+      <header class="modal-header">
+        <h2 id="checkout-dialog-title">Confirmar Pedido Refrigerado</h2>
+        <button type="button" class="btn btn-icon" data-close-dialog="checkout-dialog" aria-label="Cerrar">✕</button>
+      </header>
+      <form id="form-checkout">
+        <section class="modal-body form-stack">
+          <fieldset class="form-group">
+            <legend>Datos de entrega</legend>
+            <p class="field"><label for="chk-direccion">Dirección</label><input class="input" type="text" id="chk-direccion" name="direccion" required minlength="6" /></p>
+            <section class="form-grid-2">
+              <p class="field"><label for="chk-ciudad">Ciudad</label><input class="input" type="text" id="chk-ciudad" name="ciudad" value="Bogotá" required /></p>
+              <p class="field"><label for="chk-telefono">Teléfono</label><input class="input" type="tel" id="chk-telefono" name="telefono" required minlength="7" /></p>
+            </section>
+            <p class="field"><label for="chk-notas">Notas</label><textarea class="textarea" id="chk-notas" name="notas"></textarea></p>
+          </fieldset>
+          <fieldset class="form-group">
+            <legend>Método de pago simulado</legend>
+            <p class="field">
+              <label for="chk-metodo">Método de pago</label>
+              <select class="select" id="chk-metodo" name="metodoPago">
+                <option value="tarjeta">Tarjeta de crédito / débito</option>
+                <option value="pse">PSE</option>
+                <option value="contraentrega">Contraentrega</option>
+              </select>
+            </p>
+            <p class="summary-row summary-total"><span>Total a pagar</span><output class="mono" id="checkout-total-output">$0</output></p>
+          </fieldset>
+        </section>
+        <footer class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-dialog="checkout-dialog">Cancelar</button>
+          <button type="submit" class="btn btn-accent">Confirmar pedido</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <section class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></section>
+  </body>
+</html>

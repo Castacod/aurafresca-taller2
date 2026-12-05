@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
+  <defs>
+    <radialGradient id="bghum" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#eab308" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#eab308" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hummus" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="70%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="160" cy="128" rx="112" ry="84" fill="url(#bghum)"/>
+  <!-- Bowl cerámico -->
+  <circle cx="160" cy="126" r="76" fill="#0f172a"/>
+  <circle cx="160" cy="126" r="64" fill="url(#hummus)"/>
+  <!-- Espiral de aceite de oliva -->
+  <path d="M132 126 C132 108 152 100 166 106 C182 112 186 134 172 146 C158 156 140 150 140 134" stroke="#65a30d" stroke-width="5" stroke-linecap="round"/>
+  <!-- Garbanzos y pimentón -->
+  <circle cx="160" cy="124" r="7" fill="#d97706"/>
+  <circle cx="172" cy="130" r="6" fill="#b45309"/>
+  <circle cx="152" cy="134" r="6" fill="#ca8a04"/>
+  <circle cx="164" cy="112" r="2.5" fill="#dc2626"/>
+  <circle cx="144" cy="122" r="2.5" fill="#dc2626"/>
+</svg>

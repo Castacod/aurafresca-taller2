@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
+  <defs>
+    <radialGradient id="bgh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leaf1" x1="80" y1="40" x2="210" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <linearGradient id="leaf2" x1="140" y1="40" x2="250" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="160" cy="126" rx="115" ry="86" fill="url(#bgh)"/>
+  <ellipse cx="160" cy="202" rx="70" ry="11" fill="#0f172a" fill-opacity="0.1"/>
+  <!-- Bowl cristalino -->
+  <path d="M84 140 H236 C230 184 198 200 160 200 C122 200 90 184 84 140Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+  <!-- Hojas hidropónicas -->
+  <path d="M156 144 C112 132 82 96 98 62 C132 62 158 96 156 144Z" fill="url(#leaf1)"/>
+  <path d="M164 144 C208 130 238 92 222 58 C186 60 162 96 164 144Z" fill="url(#leaf2)"/>
+  <path d="M160 144 C132 104 138 56 160 36 C184 56 188 104 160 144Z" fill="#16a34a"/>
+  <path d="M160 54 V140" stroke="#dcfce7" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Gotas de frescura -->
+  <circle cx="118" cy="84" r="4" fill="#bae6fd"/>
+  <circle cx="204" cy="86" r="3.5" fill="#bae6fd"/>
+</svg>

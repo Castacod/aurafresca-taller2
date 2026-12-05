@@ -1,0 +1,141 @@
+/* ==========================================================================
+   AuraFresca Design Tokens — Estética Luminosa Arquitectónica (Antigravity)
+   Sistema semiótico de color, tipografía, elevación y modo oscuro.
+   ========================================================================== */
+
+:root {
+  /* Tipografía */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Superficies (Modo Claro Luminoso por defecto) */
+  --bg-page: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f1f5f9;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-backdrop: rgba(15, 23, 42, 0.42);
+
+  /* Tintas y contraste */
+  --ink-primary: #0f172a;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+  --ink-inverse: #ffffff;
+
+  /* Bordes arquitectónicos */
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+
+  /* Acento principal (Antigravity Precision Blue / Cyan) */
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #eff6ff;
+  --accent-border: rgba(37, 99, 235, 0.24);
+  --accent-cyan: #0ea5e9;
+  --gradient-brand: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0ea5e9 100%);
+  --gradient-halo: radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.12), transparent 55%),
+    radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.1), transparent 50%);
+
+  /* Semiótica de Caducidad y Frescura */
+  --sem-fresh: #047857;
+  --sem-fresh-bg: #ecfdf5;
+  --sem-fresh-border: rgba(5, 150, 105, 0.28);
+
+  --sem-warn: #b45309;
+  --sem-warn-bg: #fffbeb;
+  --sem-warn-border: rgba(217, 119, 6, 0.3);
+
+  --sem-urgent: #c2410c;
+  --sem-urgent-bg: #fff7ed;
+  --sem-urgent-border: rgba(234, 88, 12, 0.32);
+
+  --sem-danger: #b91c1c;
+  --sem-danger-bg: #fef2f2;
+  --sem-danger-border: rgba(220, 38, 38, 0.3);
+
+  /* Semiótica de Cadena de Frío */
+  --cold-ref: #0369a1;
+  --cold-ref-bg: #f0f9ff;
+  --cold-frz: #4338ca;
+  --cold-frz-bg: #eef2ff;
+  --cold-amb: #0f766e;
+  --cold-amb-bg: #f0fdfa;
+
+  /* Radios y elevaciones */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
+
+  /* Movimiento */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 420ms;
+
+  /* Layout */
+  --container-max: 1240px;
+  --header-height: 72px;
+}
+
+/* Modo Oscuro Obsidiana (activado por atributo data-theme="dark") */
+[data-theme='dark'] {
+  --bg-page: #070b14;
+  --bg-subtle: #0d1424;
+  --bg-surface: #111a2e;
+  --bg-elevated: #17233c;
+  --bg-glass: rgba(13, 20, 36, 0.82);
+  --bg-backdrop: rgba(2, 6, 23, 0.72);
+
+  --ink-primary: #f8fafc;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --ink-inverse: #070b14;
+
+  --border-hairline: rgba(248, 250, 252, 0.09);
+  --border-strong: rgba(248, 250, 252, 0.18);
+
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-border: rgba(56, 189, 248, 0.32);
+  --accent-cyan: #22d3ee;
+  --gradient-brand: linear-gradient(135deg, #f8fafc 0%, #38bdf8 55%, #34d399 100%);
+  --gradient-halo: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.16), transparent 55%),
+    radial-gradient(circle at 85% 30%, rgba(52, 211, 153, 0.12), transparent 50%);
+
+  --sem-fresh: #34d399;
+  --sem-fresh-bg: rgba(16, 185, 129, 0.14);
+  --sem-fresh-border: rgba(52, 211, 153, 0.34);
+
+  --sem-warn: #fbbf24;
+  --sem-warn-bg: rgba(245, 158, 11, 0.14);
+  --sem-warn-border: rgba(251, 191, 36, 0.34);
+
+  --sem-urgent: #fb923c;
+  --sem-urgent-bg: rgba(249, 115, 22, 0.16);
+  --sem-urgent-border: rgba(251, 146, 60, 0.38);
+
+  --sem-danger: #f87171;
+  --sem-danger-bg: rgba(239, 68, 68, 0.16);
+  --sem-danger-border: rgba(248, 113, 113, 0.38);
+
+  --cold-ref: #38bdf8;
+  --cold-ref-bg: rgba(56, 189, 248, 0.14);
+  --cold-frz: #818cf8;
+  --cold-frz-bg: rgba(129, 140, 248, 0.15);
+  --cold-amb: #2dd4bf;
+  --cold-amb-bg: rgba(45, 212, 191, 0.14);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
+}

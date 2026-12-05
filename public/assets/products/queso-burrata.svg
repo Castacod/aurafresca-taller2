@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
+  <defs>
+    <radialGradient id="bgq" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cheese" cx="40%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#fef9c3"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="160" cy="128" rx="112" ry="84" fill="url(#bgq)"/>
+  <!-- Plato minimalista -->
+  <ellipse cx="160" cy="172" rx="92" ry="26" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <ellipse cx="160" cy="168" rx="70" ry="18" fill="#ffffff"/>
+  <!-- Burrata fresca -->
+  <path d="M110 144 C106 112 128 92 148 86 L154 74 C157 68 164 68 167 74 L173 86 C194 92 214 112 210 144 C207 168 184 176 160 176 C136 176 113 168 110 144Z" fill="url(#cheese)" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- Hojas de albahaca -->
+  <path d="M196 146 C214 134 232 140 230 156 C216 164 202 160 196 146Z" fill="#10b981"/>
+  <circle cx="116" cy="158" r="10" fill="#ef4444"/>
+  <circle cx="113" cy="155" r="3" fill="#fecaca"/>
+</svg>
