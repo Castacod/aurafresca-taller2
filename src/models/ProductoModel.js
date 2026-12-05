@@ -104,7 +104,7 @@ class ProductoModel {
       temperatura_conservacion: doc.temperatura_conservacion || '2°C – 4°C',
       cadena_frio: doc.cadena_frio || 'refrigerado',
       presentacion: doc.presentacion || 'Unidad',
-      imagen: doc.imagen || '/assets/products/frutas-organicas.svg',
+      imagen: doc.imagen || '/assets/products/aguacate-hass.jpg',
       activo: doc.activo !== false,
       destacado: Boolean(doc.destacado),
       especificaciones: doc.especificaciones || {},
@@ -198,8 +198,16 @@ class ProductoModel {
 
     if (!isUpdate || payload.imagen !== undefined) {
       const imagen = String(payload.imagen || '').trim();
+      const esRutaLocal = imagen.startsWith('/assets/');
+      const esUrlHttp = /^https?:\/\/.+/i.test(imagen);
+      const esDataUrl = /^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(imagen);
+
       if (!imagen) {
         errores.push('La imagen del producto es obligatoria.');
+      } else if (!esRutaLocal && !esUrlHttp && !esDataUrl) {
+        errores.push('La imagen debe ser un archivo subido válido (JPG/PNG/WebP), una URL http(s) o una ruta local.');
+      } else if (imagen.length > 3_500_000) {
+        errores.push('La imagen supera el tamaño máximo permitido (3.5 MB).');
       } else {
         data.imagen = imagen;
       }

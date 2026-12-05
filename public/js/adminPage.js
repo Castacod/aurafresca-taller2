@@ -16,19 +16,21 @@ import {
 } from './semiotics.js';
 
 const PRESET_IMAGES = [
-  '/assets/products/aguacate-hass.svg',
-  '/assets/products/arandanos-azules.svg',
-  '/assets/products/hojas-verdes.svg',
-  '/assets/products/yogur-griego.svg',
-  '/assets/products/queso-burrata.svg',
-  '/assets/products/huevos-felices.svg',
-  '/assets/products/pan-masa-madre.svg',
-  '/assets/products/filete-salmon.svg',
-  '/assets/products/pechuga-pollo.svg',
-  '/assets/products/jugo-verde.svg',
-  '/assets/products/kombucha-maracuya.svg',
-  '/assets/products/hummus-artesanal.svg'
+  '/assets/products/aguacate-hass.jpg',
+  '/assets/products/arandanos-azules.jpg',
+  '/assets/products/hojas-verdes.jpg',
+  '/assets/products/yogur-griego.jpg',
+  '/assets/products/queso-burrata.jpg',
+  '/assets/products/huevos-felices.jpg',
+  '/assets/products/pan-masa-madre.jpg',
+  '/assets/products/filete-salmon.jpg',
+  '/assets/products/pechuga-pollo.jpg',
+  '/assets/products/jugo-verde.jpg',
+  '/assets/products/kombucha-maracuya.jpg',
+  '/assets/products/hummus-artesanal.jpg'
 ];
+
+let imagenSubidaDataUrl = '';
 
 let resumenActual = null;
 let inventarioActual = [];
@@ -266,6 +268,72 @@ function renderPedidosTable() {
     .join('');
 }
 
+function updateImagePreview(src, statusLabel = 'Fotografía lista para guardar') {
+  const preview = document.getElementById('prod-image-preview');
+  const status = document.getElementById('prod-image-status');
+  if (preview && src) {
+    preview.src = src;
+  }
+  if (status) {
+    status.textContent = statusLabel;
+  }
+}
+
+function compressImageFile(file) {
+  return new Promise((resolve, reject) => {
+    if (!file || !file.type.startsWith('image/')) {
+      reject(new Error('Selecciona un archivo de imagen válido (JPG, PNG o WebP).'));
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('No se pudo leer el archivo de imagen.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('El archivo seleccionado no es una imagen válida.'));
+      img.onload = () => {
+        const maxW = 900;
+        const maxH = 675;
+        let { width, height } = img;
+        const ratio = Math.min(maxW / width, maxH / height, 1);
+        width = Math.max(1, Math.round(width * ratio));
+        height = Math.max(1, Math.round(height * ratio));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+        const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
+        resolve({ dataUrl, kb, width, height });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleSelectedImageFile(file) {
+  try {
+    updateImagePreview(document.getElementById('prod-image-preview')?.src, 'Optimizando fotografía...');
+    const { dataUrl, kb, width, height } = await compressImageFile(file);
+    imagenSubidaDataUrl = dataUrl;
+    const inputUrl = document.getElementById('prod-imagen');
+    if (inputUrl) {
+      inputUrl.value = `Foto cargada: ${file.name}`;
+    }
+    updateImagePreview(dataUrl, `${file.name} (${width}×${height} · ${kb} KB)`);
+    renderPresetGallery('');
+    showToast(`Imagen "${file.name}" cargada y optimizada (${kb} KB).`, 'success');
+  } catch (error) {
+    showToast(error.message, 'error');
+  }
+}
+
 function renderPresetGallery(selectedSrc) {
   const container = document.getElementById('preset-image-gallery');
   if (!container) return;
@@ -278,7 +346,7 @@ function renderPresetGallery(selectedSrc) {
       aria-pressed="${String(src === selectedSrc)}"
       title="${src.split('/').pop()}"
     >
-      <img src="${src}" alt="Ilustración de producto" />
+      <img src="${src}" alt="Fotografía de referencia" />
     </button>
   `
   ).join('');
@@ -291,6 +359,10 @@ function openProductModal(producto = null) {
   if (!dialog || !form || !title) return;
 
   form.reset();
+  imagenSubidaDataUrl = '';
+  const fileInput = document.getElementById('prod-image-file');
+  if (fileInput) fileInput.value = '';
+
   if (producto) {
     title.textContent = `Editar: ${producto.nombre}`;
     document.getElementById('prod-id').value = producto.id;
@@ -307,8 +379,17 @@ function openProductModal(producto = null) {
     document.getElementById('prod-lote').value = producto.lote;
     document.getElementById('prod-origen').value = producto.origen;
     document.getElementById('prod-descripcion').value = producto.descripcion;
-    document.getElementById('prod-imagen').value = producto.imagen;
-    renderPresetGallery(producto.imagen);
+
+    if (String(producto.imagen || '').startsWith('data:image/')) {
+      imagenSubidaDataUrl = producto.imagen;
+      document.getElementById('prod-imagen').value = 'Foto personalizada guardada en MongoDB';
+      updateImagePreview(producto.imagen, 'Fotografía personalizada actual');
+      renderPresetGallery('');
+    } else {
+      document.getElementById('prod-imagen').value = producto.imagen;
+      updateImagePreview(producto.imagen, 'Fotografía actual del producto');
+      renderPresetGallery(producto.imagen);
+    }
   } else {
     title.textContent = 'Nuevo Producto Perecedero';
     document.getElementById('prod-id').value = '';
@@ -316,6 +397,7 @@ function openProductModal(producto = null) {
     document.getElementById('prod-caducidad').value = enDiezDias;
     document.getElementById('prod-sku').value = `AF-NEW-${Math.floor(100 + Math.random() * 900)}`;
     document.getElementById('prod-imagen').value = PRESET_IMAGES[0];
+    updateImagePreview(PRESET_IMAGES[0], 'Sube una foto real o pega una URL');
     renderPresetGallery(PRESET_IMAGES[0]);
   }
 
@@ -458,11 +540,46 @@ function bindEvents() {
     }
   });
 
+  // Subida de fotografía desde el dispositivo (clic o arrastrar y soltar)
+  document.getElementById('prod-image-file')?.addEventListener('change', (event) => {
+    const file = event.target.files?.[0];
+    if (file) handleSelectedImageFile(file);
+  });
+
+  const dropzone = document.getElementById('prod-upload-dropzone');
+  if (dropzone) {
+    dropzone.addEventListener('dragover', (event) => {
+      event.preventDefault();
+      dropzone.classList.add('is-dragover');
+    });
+    dropzone.addEventListener('dragleave', () => {
+      dropzone.classList.remove('is-dragover');
+    });
+    dropzone.addEventListener('drop', (event) => {
+      event.preventDefault();
+      dropzone.classList.remove('is-dragover');
+      const file = event.dataTransfer?.files?.[0];
+      if (file) handleSelectedImageFile(file);
+    });
+  }
+
+  // Vista previa en vivo al escribir o pegar una URL de imagen
+  document.getElementById('prod-imagen')?.addEventListener('input', (event) => {
+    const val = event.target.value.trim();
+    imagenSubidaDataUrl = '';
+    if (val.startsWith('http://') || val.startsWith('https://') || val.startsWith('/assets/')) {
+      updateImagePreview(val, 'Vista previa desde URL');
+      renderPresetGallery(val);
+    }
+  });
+
   // Galería rápida de imágenes en modal CRUD
   document.getElementById('preset-image-gallery')?.addEventListener('click', (event) => {
     const btn = event.target.closest('button[data-preset-img]');
     if (!btn) return;
+    imagenSubidaDataUrl = '';
     document.getElementById('prod-imagen').value = btn.dataset.presetImg;
+    updateImagePreview(btn.dataset.presetImg, 'Fotografía de referencia seleccionada');
     renderPresetGallery(btn.dataset.presetImg);
   });
 
@@ -471,6 +588,7 @@ function bindEvents() {
     event.preventDefault();
     const fd = new FormData(event.currentTarget);
     const id = String(fd.get('id') || '').trim();
+    const imagenFinal = imagenSubidaDataUrl || String(fd.get('imagen') || '').trim();
 
     const payload = {
       nombre: fd.get('nombre'),
@@ -486,7 +604,7 @@ function bindEvents() {
       lote: fd.get('lote'),
       origen: fd.get('origen'),
       descripcion: fd.get('descripcion'),
-      imagen: fd.get('imagen')
+      imagen: imagenFinal
     };
 
     try {

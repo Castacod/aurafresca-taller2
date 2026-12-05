@@ -31,8 +31,8 @@ function createApp() {
     })
   );
 
-  // Comunicación de datos estrictamente en formato JSON
-  app.use(express.json({ limit: '2mb' }));
+  // Comunicación de datos estrictamente en formato JSON (soporta imágenes comprimidas en base64)
+  app.use(express.json({ limit: '5mb' }));
 
   // Rutas de la API REST (Backend desacoplado)
   app.use('/api', apiRoutes);

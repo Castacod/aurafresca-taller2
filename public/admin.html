@@ -342,19 +342,47 @@
           </p>
 
           <fieldset class="form-group">
-            <legend>Imagen del producto (URL o galería local)</legend>
-            <p class="field">
-              <label for="prod-imagen">Ruta o URL de imagen</label>
-              <input
-                class="input mono"
-                type="text"
-                id="prod-imagen"
-                name="imagen"
-                value="/assets/products/aguacate-hass.svg"
-                required
-              />
-            </p>
-            <section class="preset-gallery" id="preset-image-gallery" aria-label="Seleccionar ilustración rápida"></section>
+            <legend>Imagen del producto (subir foto real o pegar URL)</legend>
+            <section class="image-upload-layout">
+              <figure class="image-preview-frame">
+                <img
+                  id="prod-image-preview"
+                  src="/assets/products/aguacate-hass.jpg"
+                  alt="Vista previa de la imagen del producto"
+                />
+                <figcaption class="mono text-muted" id="prod-image-status">
+                  Fotografía lista para guardar
+                </figcaption>
+              </figure>
+
+              <section class="form-stack">
+                <label class="upload-dropzone" id="prod-upload-dropzone" for="prod-image-file">
+                  <strong>Subir foto desde tu dispositivo</strong>
+                  <span class="text-muted">Arrastra una imagen o haz clic aquí (JPG, PNG o WebP — se optimiza y guarda en MongoDB Atlas)</span>
+                  <input
+                    class="sr-only"
+                    type="file"
+                    id="prod-image-file"
+                    accept="image/jpeg,image/png,image/webp,image/gif"
+                  />
+                </label>
+
+                <p class="field">
+                  <label for="prod-imagen">O ingresa una URL de imagen externa</label>
+                  <input
+                    class="input mono"
+                    type="text"
+                    id="prod-imagen"
+                    name="imagen"
+                    value="/assets/products/aguacate-hass.jpg"
+                    placeholder="https://... o sube una foto arriba"
+                    required
+                  />
+                </p>
+              </section>
+            </section>
+
+            <section class="preset-gallery" id="preset-image-gallery" aria-label="Seleccionar fotografía de referencia"></section>
           </fieldset>
         </section>
 

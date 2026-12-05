@@ -1,3 +1,5 @@
+process.env.DB_DRIVER = 'local';
+
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -108,6 +110,9 @@ test('4. Dashboard administrativo reporta KPIs y alertas automáticas de stock m
 test('5. CRUD completo de inventario y ajuste rápido de stock', async () => {
   const futureDate = new Date(Date.now() + 9 * 86400000).toISOString().slice(0, 10);
 
+  const sampleBase64Jpg =
+    'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AVN//2Q==';
+
   const created = await jsonFetch('/api/productos', {
     method: 'POST',
     token: adminToken,
@@ -120,10 +125,11 @@ test('5. CRUD completo de inventario y ajuste rápido de stock', async () => {
       stock: 15,
       stock_minimo: 5,
       fecha_caducidad: futureDate,
-      imagen: '/assets/products/arandanos-azules.svg'
+      imagen: sampleBase64Jpg
     }
   });
   assert.equal(created.status, 201);
+  assert.equal(created.data.data.imagen, sampleBase64Jpg);
   const id = created.data.data.id;
 
   const updated = await jsonFetch(`/api/productos/${id}`, {

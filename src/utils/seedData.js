@@ -58,7 +58,7 @@ async function seedInitialData() {
         temperatura_conservacion: '12°C – 16°C',
         cadena_frio: 'ambiente',
         presentacion: 'Malla x 750 g (4 uds)',
-        imagen: '/assets/products/aguacate-hass.svg',
+        imagen: '/assets/products/aguacate-hass.jpg',
         activo: true,
         destacado: true,
         especificaciones: {
@@ -81,7 +81,7 @@ async function seedInitialData() {
         temperatura_conservacion: '2°C – 4°C',
         cadena_frio: 'refrigerado',
         presentacion: 'Clamshell x 250 g',
-        imagen: '/assets/products/arandanos-azules.svg',
+        imagen: '/assets/products/arandanos-azules.jpg',
         activo: true,
         destacado: true,
         especificaciones: {
@@ -104,7 +104,7 @@ async function seedInitialData() {
         temperatura_conservacion: '2°C – 4°C',
         cadena_frio: 'refrigerado',
         presentacion: 'Bolsa atmósfera modificada x 200 g',
-        imagen: '/assets/products/hojas-verdes.svg',
+        imagen: '/assets/products/hojas-verdes.jpg',
         activo: true,
         destacado: false,
         especificaciones: {
@@ -127,7 +127,7 @@ async function seedInitialData() {
         temperatura_conservacion: '2°C – 4°C',
         cadena_frio: 'refrigerado',
         presentacion: 'Frasco de vidrio x 500 g',
-        imagen: '/assets/products/yogur-griego.svg',
+        imagen: '/assets/products/yogur-griego.jpg',
         activo: true,
         destacado: true,
         especificaciones: {
@@ -150,7 +150,7 @@ async function seedInitialData() {
         temperatura_conservacion: '1°C – 4°C',
         cadena_frio: 'refrigerado',
         presentacion: 'Envase en salmuera x 250 g',
-        imagen: '/assets/products/queso-burrata.svg',
+        imagen: '/assets/products/queso-burrata.jpg',
         activo: true,
         destacado: true,
         especificaciones: {
@@ -173,7 +173,7 @@ async function seedInitialData() {
         temperatura_conservacion: '10°C – 18°C',
         cadena_frio: 'ambiente',
         presentacion: 'Estuche biodegradable x 12 uds',
-        imagen: '/assets/products/huevos-felices.svg',
+        imagen: '/assets/products/huevos-felices.jpg',
         activo: true,
         destacado: false,
         especificaciones: {
@@ -196,7 +196,7 @@ async function seedInitialData() {
         temperatura_conservacion: '16°C – 20°C',
         cadena_frio: 'ambiente',
         presentacion: 'Hogaza entera x 650 g',
-        imagen: '/assets/products/pan-masa-madre.svg',
+        imagen: '/assets/products/pan-masa-madre.jpg',
         activo: true,
         destacado: true,
         especificaciones: {
@@ -219,7 +219,7 @@ async function seedInitialData() {
         temperatura_conservacion: '0°C – 2°C',
         cadena_frio: 'refrigerado',
         presentacion: '2 filetes al vacío x 400 g',
-        imagen: '/assets/products/filete-salmon.svg',
+        imagen: '/assets/products/filete-salmon.jpg',
         activo: true,
         destacado: true,
         especificaciones: {
@@ -242,7 +242,7 @@ async function seedInitialData() {
         temperatura_conservacion: '-18°C',
         cadena_frio: 'congelado',
         presentacion: 'Empaque térmico x 600 g',
-        imagen: '/assets/products/pechuga-pollo.svg',
+        imagen: '/assets/products/pechuga-pollo.jpg',
         activo: true,
         destacado: false,
         especificaciones: {
@@ -265,7 +265,7 @@ async function seedInitialData() {
         temperatura_conservacion: '2°C – 4°C',
         cadena_frio: 'refrigerado',
         presentacion: 'Botella vidrio x 350 ml',
-        imagen: '/assets/products/jugo-verde.svg',
+        imagen: '/assets/products/jugo-verde.jpg',
         activo: true,
         destacado: false,
         especificaciones: {
@@ -288,7 +288,7 @@ async function seedInitialData() {
         temperatura_conservacion: '2°C – 6°C',
         cadena_frio: 'refrigerado',
         presentacion: 'Botella ámbar x 330 ml',
-        imagen: '/assets/products/kombucha-maracuya.svg',
+        imagen: '/assets/products/kombucha-maracuya.jpg',
         activo: true,
         destacado: false,
         especificaciones: {
@@ -311,7 +311,7 @@ async function seedInitialData() {
         temperatura_conservacion: '2°C – 4°C',
         cadena_frio: 'refrigerado',
         presentacion: 'Tarro hermético x 250 g',
-        imagen: '/assets/products/hummus-artesanal.svg',
+        imagen: '/assets/products/hummus-artesanal.jpg',
         activo: true,
         destacado: false,
         especificaciones: {

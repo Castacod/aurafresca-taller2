@@ -512,10 +512,10 @@ dialog.modal-dialog::backdrop {
 .cart-item-img {
   width: 64px;
   height: 64px;
-  object-fit: contain;
+  object-fit: cover;
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
-  padding: 6px;
+  border: 1px solid var(--border-hairline);
 }
 
 .cart-item-info {
@@ -719,12 +719,69 @@ dialog.modal-dialog::backdrop {
   color: var(--ink-muted);
 }
 
+.image-upload-layout {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.image-preview-frame {
+  margin: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  overflow: hidden;
+  display: grid;
+}
+
+.image-preview-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.image-preview-frame figcaption {
+  padding: 8px 10px;
+  font-size: 0.72rem;
+  border-top: 1px solid var(--border-hairline);
+  text-align: center;
+}
+
+.upload-dropzone {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--accent-border);
+  background: var(--accent-soft);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.is-dragover {
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+}
+
+.upload-dropzone strong {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.upload-dropzone span {
+  font-size: 0.78rem;
+}
+
 @media (max-width: 820px) {
   .primary-nav {
     display: none;
   }
   .form-grid-2,
-  .footer-grid {
+  .footer-grid,
+  .image-upload-layout {
     grid-template-columns: 1fr;
   }
 }
