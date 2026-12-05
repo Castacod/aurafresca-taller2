@@ -2,16 +2,24 @@
    AuraFresca Components — Navegación, Botones, Semiótica, Modales y Carrito
    ========================================================================== */
 
-/* Header flotante glassmorphic */
+/* Header flotante glassmorphic (el blur va en ::before para no atrapar hijos position: fixed en móvil) */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
   height: var(--header-height);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--bg-glass);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-hairline);
+  pointer-events: none;
 }
 
 .header-inner {
