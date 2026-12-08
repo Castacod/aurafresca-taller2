@@ -17,7 +17,7 @@ El sistema resuelve dos desafíos críticos del dominio perecedero:
 | Capa | Tecnología | Propósito |
 | :--- | :--- | :--- |
 | **Frontend (Cliente)** | HTML5 Semántico puro, CSS3 modular (Design Tokens + Modo Claro/Oscuro), JavaScript ES6 Modules (`Fetch API`, `<canvas>`) | Separación estricta de estructura, presentación y lógica sin estilos ni scripts en línea. |
-| **Backend (Servidor)** | Node.js (≥ 18) + Express 4 + Helmet + CORS + JWT (`jsonwebtoken`) | API REST modular estructurada bajo el patrón **MVC** con comunicación exclusiva en **JSON**. |
+| **Backend (Servidor)** | Node.js (≥ 18) + Express 4 + Helmet + CORS + JWT (`jsonwebtoken`) + Google OAuth (`google-auth-library`) | API REST modular estructurada bajo el patrón **MVC** con comunicación exclusiva en **JSON** y verificación criptográfica de Google Sign-In. |
 | **Base de Datos (Persistencia)** | MongoDB (driver oficial `mongodb` v6, listo para **MongoDB Atlas M0**) + Adaptador local JSON | Capa de acceso aislada mediante el patrón **DAO**, permitiendo cambiar el motor sin tocar controladores ni modelos. |
 | **Despliegue en la Nube** | Render (Web Service gratuito) + MongoDB Atlas (Clúster gratuito M0) | Operación pública 24/7 con archivo declarativo `render.yaml`. |
 
@@ -225,8 +225,10 @@ Todas las respuestas siguen el contrato estándar JSON:
 | Método | Ruta | Acceso | Descripción |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/api/health` | Público | Verifica estado del servidor y motor DAO activo. |
+| `GET` | `/api/auth/config` | Público | Retorna configuración pública de autenticación (`googleEnabled`, `googleClientId`). |
 | `POST` | `/api/auth/register` | Público | Registra un nuevo cliente y devuelve `{ usuario, token }`. |
 | `POST` | `/api/auth/login` | Público | Autentica cliente o admin y devuelve JWT. |
+| `POST` | `/api/auth/google` | Público | Verifica ID Token de Google OAuth 2.0, crea o vincula cuenta y emite JWT. |
 | `GET` | `/api/auth/me` | Autenticado | Devuelve el perfil del usuario actual según el JWT. |
 | `GET` | `/api/productos` | Público | Lista el catálogo con filtros (`categoria`, `q`, `precioMin`, `precioMax`, `estadoCaducidad`, `cadenaFrio`, `soloDisponibles`, `ordenar`). |
 | `GET` | `/api/productos/:id` | Público | Devuelve la ficha detallada y semiótica de un producto. |
@@ -315,7 +317,7 @@ ProyectoFinal_Taller2/
 │   │   ├── productPage.js         # Controlador cliente de producto.html
 │   │   ├── adminPage.js           # Controlador cliente de admin.html + gráfica Canvas
 │   │   └── accountPage.js         # Controlador cliente de cuenta.html
-│   └── assets/products/           # 12 ilustraciones vectoriales SVG locales
+│   └── assets/products/           # 12 fotografías reales de estudio (.jpg) locales
 ├── src/                           # CAPA DE LÓGICA DE NEGOCIO (Backend MVC + DAO)
 │   ├── app.js                     # Configuración de Express, CORS, Helmet y rutas
 │   ├── server.js                  # Punto de arranque del servidor HTTP
@@ -355,6 +357,7 @@ ProyectoFinal_Taller2/
 │       └── seedData.js            # Semilla inicial (12 productos, 2 usuarios, 2 pedidos)
 ├── database/
 │   ├── mongodb_setup.js           # Esquemas $jsonSchema e índices para MongoDB
+│   ├── update_product_images.js   # Migración de imágenes reales .jpg en MongoDB Atlas
 │   └── seed.js                    # Script ejecutable `npm run seed`
 ├── tests/
 │   └── api.test.js                # Pruebas automatizadas de integración API REST
@@ -383,6 +386,7 @@ JWT_EXPIRES_IN=24h
 DB_DRIVER=auto
 MONGODB_URI=mongodb+srv://<usuario>:<password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
 MONGODB_DB_NAME=aurafresca_db
+GOOGLE_CLIENT_ID=<id-cliente-oauth-google>.apps.googleusercontent.com
 CORS_ORIGIN=*
 ```
 

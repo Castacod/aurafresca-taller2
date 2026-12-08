@@ -41,10 +41,14 @@ Al ingresar a la página principal (`/`):
    * Selector de cantidad (`−` / `+`) limitado automáticamente al stock real en bodega.
    * Productos relacionados de la misma categoría en la parte inferior.
 
-### 1.4 Registro e Inicio de Sesión
+### 1.4 Registro e Inicio de Sesión (Correo o Google)
 1. Haz clic en **Iniciar sesión** en la esquina superior derecha.
-2. Para crear una cuenta nueva, selecciona la pestaña **Crear cuenta**, diligencia nombre, correo, contraseña (mínimo 6 caracteres), teléfono y dirección, y pulsa **Crear cuenta de cliente**.
-3. Si ya agregaste productos como invitado, al iniciar sesión tu carrito se sincronizará automáticamente con tu cuenta en el servidor.
+2. **Opción A — Correo y contraseña:** Para crear una cuenta nueva, selecciona la pestaña **Crear cuenta**, diligencia nombre, correo, contraseña (mínimo 6 caracteres), teléfono y dirección, y pulsa **Crear cuenta de cliente**.
+3. **Opción B — Continuar con Google (verificado):** En cualquiera de las dos pestañas (*Iniciar sesión* o *Crear cuenta*), pulsa el botón oficial **Continuar con Google**. El sistema verifica tu cuenta de Google automáticamente, crea tu perfil si eres nuevo o vincula tu cuenta existente en un clic.
+4. Si ya agregaste productos como invitado, al iniciar sesión tu carrito se sincronizará automáticamente con tu cuenta en la nube.
+
+### 1.4.1 Navegación en Teléfonos Móviles
+Al abrir AuraFresca desde un celular (`≤ 820 px`), el sistema activa automáticamente una **barra de navegación inferior fija** con acceso directo a *Catálogo*, *Mi Cuenta y Pedidos* y *Panel Admin* (si tienes rol administrador), carril horizontal deslizable para categorías y tablas administrativas con desplazamiento táctil.
 
 ### 1.5 Uso del Carrito de Compras y Proceso de Pago Simulado
 1. Pulsa **Agregar** en cualquier producto disponible. Se abrirá el panel lateral del carrito.
@@ -74,7 +78,10 @@ En el panel lateral **"Centro de Alertas Automáticas"**:
 
 ### 2.4 Gestión CRUD del Inventario de Perecederos
 En la pestaña **"CRUD de Inventario"**:
-* **Crear producto:** Haz clic en **`+ Nuevo producto`** en la cabecera. Completa nombre, SKU, categoría, precio, stock actual, stock mínimo, fecha de caducidad, cadena de frío, temperatura, lote, origen, descripción e imagen (puedes escribir una URL externa o seleccionar una ilustración de la galería rápida) y pulsa **Guardar producto**.
+* **Crear producto con su fotografía real:** Haz clic en **`+ Nuevo producto`** en la cabecera. Completa nombre, SKU, categoría, precio, stock actual, stock mínimo, fecha de caducidad, cadena de frío, temperatura, lote, origen y descripción. En la sección **Imagen del producto**, puedes:
+  1. **Subir una foto real desde tu computador o celular** (clic o arrastrar y soltar `JPG`, `PNG` o `WebP`): el sistema la optimiza automáticamente, muestra la **vista previa en vivo** y la guarda en MongoDB Atlas para que nunca se pierda al reiniciar el servidor.
+  2. **Pegar una URL externa** (`https://...`) o elegir una fotografía de referencia.
+  Pulsa **Guardar producto** para publicarlo inmediatamente en el catálogo.
 * **Ajuste rápido de stock:** Usa los botones `−` y `+` directamente en la columna *Stock / Mínimo* de la tabla para sumar o descontar existencias al instante.
 * **Editar producto:** Haz clic en **Editar** para modificar precio, fecha de caducidad, stock mínimo o cualquier especificación técnica.
 * **Eliminar producto:** Haz clic en **Eliminar** y confirma la acción para retirar definitivamente el registro de la base de datos.
