@@ -212,27 +212,21 @@ function renderGoogleButton() {
 
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   googleAuthState.lastTheme = isDark ? 'dark' : 'light';
-
-  // Mide el ancho visible real del contenedor y lo ajusta al rango oficial de Google (240-400 px)
-  const measuredWidth = slot.clientWidth ? slot.clientWidth - 26 : 360;
-  const buttonWidth = Math.min(400, Math.max(240, Math.floor(measuredWidth)));
   const isRegister = googleAuthState.mode === 'register';
 
   slot.innerHTML = '';
   window.google.accounts.id.renderButton(slot, {
     theme: isDark ? 'filled_black' : 'outline',
-    size: 'large',
+    size: 'medium',
     shape: 'pill',
     text: isRegister ? 'signup_with' : 'signin_with',
-    logo_alignment: 'center',
+    logo_alignment: 'left',
     locale: 'es',
-    width: buttonWidth
+    width: 220
   });
 
   if (note) {
-    note.textContent = isRegister
-      ? 'Crea tu cuenta verificada con Google al instante.'
-      : 'Verificación oficial de Google · Acceso en un clic.';
+    note.hidden = true;
   }
 }
 
