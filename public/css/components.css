@@ -645,9 +645,9 @@ dialog.modal-dialog::backdrop {
 
 /* Sección compacta de verificación con Google en modal Auth */
 .google-auth-section {
-  margin-top: 12px;
+  margin-top: 14px;
   display: grid;
-  gap: 8px;
+  gap: 10px;
   justify-items: center;
 }
 
@@ -670,52 +670,64 @@ dialog.modal-dialog::backdrop {
 }
 
 .google-btn-slot {
-  min-height: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-.google-loading-pill {
-  height: 32px;
-  padding: 0 14px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-subtle);
+.google-pill-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  font-size: 0.78rem;
+  gap: 10px;
+  height: 40px;
+  min-width: 248px;
+  padding: 0 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-pill);
+  background: #3c4043;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
   font-weight: 500;
-  color: var(--ink-muted);
-}
-
-.google-retry-btn {
-  height: 32px;
-  padding: 0 14px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
-  color: var(--ink-primary);
-  font-size: 0.78rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  letter-spacing: 0.005em;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
   cursor: pointer;
-  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  transition: background-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring);
 }
 
-.google-retry-btn:hover {
-  background: var(--bg-elevated);
-  border-color: var(--accent);
+.google-pill-btn:hover:not(:disabled) {
+  background: #2d3134;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+  transform: translateY(-1px);
+}
+
+[data-theme='dark'] .google-pill-btn {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: rgba(248, 250, 252, 0.24);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='dark'] .google-pill-btn:hover:not(:disabled) {
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.google-pill-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.google-pill-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 
 .google-g-icon {
-  width: 15px;
-  height: 15px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
 }
 

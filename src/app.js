@@ -20,7 +20,12 @@ function createApp() {
           fontSrc: ["'self'", 'https://fonts.gstatic.com'],
           imgSrc: ["'self'", 'data:', 'https:', 'http:'],
           frameSrc: ["'self'", 'https://accounts.google.com'],
-          connectSrc: ["'self'", 'https://accounts.google.com', 'https://oauth2.googleapis.com']
+          connectSrc: [
+            "'self'",
+            'https://accounts.google.com',
+            'https://oauth2.googleapis.com',
+            'https://www.googleapis.com'
+          ]
         }
       }
     })

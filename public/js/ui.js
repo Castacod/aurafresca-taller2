@@ -169,6 +169,8 @@ function renderSharedUI(state) {
 let googleScriptPromise = null;
 const googleAuthState = {
   ready: false,
+  clientId: null,
+  tokenClient: null,
   mode: 'login',
   lastTheme: null,
   onAuthChanged: null
@@ -184,7 +186,7 @@ const GOOGLE_G_SVG = `
 `;
 
 function loadGoogleIdentityScript() {
-  if (window.google?.accounts?.id) {
+  if (window.google?.accounts?.oauth2) {
     return Promise.resolve(window.google);
   }
   if (!googleScriptPromise) {
@@ -205,29 +207,31 @@ function loadGoogleIdentityScript() {
 }
 
 function renderGoogleButton() {
-  if (!googleAuthState.ready || !window.google?.accounts?.id) return;
   const slot = document.getElementById('google-btn-slot');
   const note = document.getElementById('google-auth-note');
   if (!slot) return;
 
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  googleAuthState.lastTheme = isDark ? 'dark' : 'light';
-  const isRegister = googleAuthState.mode === 'register';
+  if (!googleAuthState.ready) return;
 
-  slot.innerHTML = '';
-  window.google.accounts.id.renderButton(slot, {
-    theme: isDark ? 'filled_black' : 'outline',
-    size: 'medium',
-    shape: 'pill',
-    text: isRegister ? 'signup_with' : 'signin_with',
-    logo_alignment: 'left',
-    locale: 'es',
-    width: 220
+  if (note) note.hidden = true;
+  if (slot.querySelector('#btn-google-oauth')) return;
+
+  slot.innerHTML = `
+    <button type="button" class="google-pill-btn" id="btn-google-oauth">
+      ${GOOGLE_G_SVG}
+      <span>Continuar con Google</span>
+    </button>
+  `;
+
+  document.getElementById('btn-google-oauth')?.addEventListener('click', () => {
+    const btn = document.getElementById('btn-google-oauth');
+    if (!googleAuthState.tokenClient) {
+      showToast('Google Sign-In aún se está cargando. Intenta de nuevo.', 'warning');
+      return;
+    }
+    if (btn) btn.disabled = true;
+    googleAuthState.tokenClient.requestAccessToken({ prompt: 'select_account' });
   });
-
-  if (note) {
-    note.hidden = true;
-  }
 }
 
 async function initGoogleSignInButton(onAuthChanged) {
@@ -237,29 +241,40 @@ async function initGoogleSignInButton(onAuthChanged) {
   if (!section || !slot) return;
 
   googleAuthState.onAuthChanged = onAuthChanged;
-  slot.innerHTML = `<span class="google-loading-pill">${GOOGLE_G_SVG}<span>Cargando acceso con Google...</span></span>`;
 
   try {
     const cfg = await api.auth.config();
     if (!cfg.data?.googleEnabled || !cfg.data?.googleClientId) {
       if (note) {
+        note.hidden = false;
         note.textContent = 'Google Sign-In pendiente de configurar (GOOGLE_CLIENT_ID).';
       }
       slot.innerHTML = '';
       return;
     }
 
+    googleAuthState.clientId = cfg.data.googleClientId;
     await loadGoogleIdentityScript();
-    if (!window.google?.accounts?.id) {
-      throw new Error('SDK de Google no disponible.');
+    if (!window.google?.accounts?.oauth2) {
+      throw new Error('SDK OAuth2 de Google no disponible.');
     }
 
-    window.google.accounts.id.initialize({
-      client_id: cfg.data.googleClientId,
-      callback: async (response) => {
-        if (!response?.credential) return;
+    googleAuthState.tokenClient = window.google.accounts.oauth2.initTokenClient({
+      client_id: googleAuthState.clientId,
+      scope: 'openid email profile',
+      callback: async (tokenResponse) => {
+        const btn = document.getElementById('btn-google-oauth');
+        if (btn) btn.disabled = false;
+
+        if (tokenResponse?.error || !tokenResponse?.access_token) {
+          if (tokenResponse?.error !== 'access_denied') {
+            showToast('No se completó el acceso con Google.', 'warning');
+          }
+          return;
+        }
+
         try {
-          const res = await api.auth.google(response.credential);
+          const res = await api.auth.google({ accessToken: tokenResponse.access_token });
           await setAuthenticatedUser(res.data.usuario, res.data.token);
           document.getElementById('auth-dialog')?.close();
           const msg = res.data.esNuevoUsuario
@@ -270,23 +285,19 @@ async function initGoogleSignInButton(onAuthChanged) {
         } catch (error) {
           showToast(error.message, 'error');
         }
+      },
+      error_callback: () => {
+        const btn = document.getElementById('btn-google-oauth');
+        if (btn) btn.disabled = false;
       }
     });
 
     googleAuthState.ready = true;
     renderGoogleButton();
   } catch {
-    slot.innerHTML = `
-      <button type="button" class="google-retry-btn" id="btn-google-retry">
-        ${GOOGLE_G_SVG}
-        <span>Reintentar conexión con Google</span>
-      </button>
-    `;
-    document.getElementById('btn-google-retry')?.addEventListener('click', () => {
-      initGoogleSignInButton(onAuthChanged);
-    });
     if (note) {
-      note.textContent = 'No se pudo cargar el botón de Google. Puedes reintentar o usar correo y contraseña.';
+      note.hidden = false;
+      note.textContent = 'No se pudo cargar Google Sign-In. Usa correo y contraseña.';
     }
   }
 }

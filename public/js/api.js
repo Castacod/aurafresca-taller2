@@ -62,7 +62,11 @@ export const api = {
     config: () => apiRequest('/api/auth/config'),
     register: (datos) => apiRequest('/api/auth/register', { method: 'POST', body: datos }),
     login: (credenciales) => apiRequest('/api/auth/login', { method: 'POST', body: credenciales }),
-    google: (credential) => apiRequest('/api/auth/google', { method: 'POST', body: { credential } }),
+    google: (payload) =>
+      apiRequest('/api/auth/google', {
+        method: 'POST',
+        body: typeof payload === 'string' ? { credential: payload } : payload
+      }),
     me: () => apiRequest('/api/auth/me')
   },
 
