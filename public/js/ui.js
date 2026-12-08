@@ -35,6 +35,7 @@ export function openAuthDialog(defaultTab = 'login') {
   if (!dialog) return;
   switchAuthTab(defaultTab);
   if (!dialog.open) dialog.showModal();
+  window.requestAnimationFrame(() => renderGoogleButton());
 }
 
 function switchAuthTab(mode) {
@@ -49,6 +50,9 @@ function switchAuthTab(mode) {
   tabRegister.setAttribute('aria-selected', String(!isLogin));
   formLogin.hidden = !isLogin;
   formRegister.hidden = isLogin;
+
+  googleAuthState.mode = isLogin ? 'login' : 'register';
+  renderGoogleButton();
 }
 
 export function openCartDrawer() {
@@ -163,6 +167,21 @@ function renderSharedUI(state) {
 }
 
 let googleScriptPromise = null;
+const googleAuthState = {
+  ready: false,
+  mode: 'login',
+  lastTheme: null,
+  onAuthChanged: null
+};
+
+const GOOGLE_G_SVG = `
+  <svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.88z"/>
+    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.9l-3.88-3.01c-1.08.72-2.46 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.1A12 12 0 0 0 12 24z"/>
+    <path fill="#FBBC05" d="M5.28 14.29A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.29v-3.1H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.1z"/>
+    <path fill="#EA4335" d="M12 4.76c1.76 0 3.34.61 4.58 1.8l3.43-3.43C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.69 1.28 6.61l4 3.1C6.23 6.87 8.88 4.76 12 4.76z"/>
+  </svg>
+`;
 
 function loadGoogleIdentityScript() {
   if (window.google?.accounts?.id) {
@@ -175,11 +194,46 @@ function loadGoogleIdentityScript() {
       script.async = true;
       script.defer = true;
       script.onload = () => resolve(window.google);
-      script.onerror = () => reject(new Error('No se pudo cargar Google Identity Services.'));
+      script.onerror = () => {
+        googleScriptPromise = null;
+        reject(new Error('No se pudo cargar Google Identity Services.'));
+      };
       document.head.appendChild(script);
     });
   }
   return googleScriptPromise;
+}
+
+function renderGoogleButton() {
+  if (!googleAuthState.ready || !window.google?.accounts?.id) return;
+  const slot = document.getElementById('google-btn-slot');
+  const note = document.getElementById('google-auth-note');
+  if (!slot) return;
+
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  googleAuthState.lastTheme = isDark ? 'dark' : 'light';
+
+  // Mide el ancho visible real del contenedor y lo ajusta al rango oficial de Google (240-400 px)
+  const measuredWidth = slot.clientWidth ? slot.clientWidth - 26 : 360;
+  const buttonWidth = Math.min(400, Math.max(240, Math.floor(measuredWidth)));
+  const isRegister = googleAuthState.mode === 'register';
+
+  slot.innerHTML = '';
+  window.google.accounts.id.renderButton(slot, {
+    theme: isDark ? 'filled_black' : 'outline',
+    size: 'large',
+    shape: 'pill',
+    text: isRegister ? 'signup_with' : 'signin_with',
+    logo_alignment: 'center',
+    locale: 'es',
+    width: buttonWidth
+  });
+
+  if (note) {
+    note.textContent = isRegister
+      ? 'Crea tu cuenta verificada con Google al instante.'
+      : 'Verificación oficial de Google · Acceso en un clic.';
+  }
 }
 
 async function initGoogleSignInButton(onAuthChanged) {
@@ -188,18 +242,23 @@ async function initGoogleSignInButton(onAuthChanged) {
   const note = document.getElementById('google-auth-note');
   if (!section || !slot) return;
 
+  googleAuthState.onAuthChanged = onAuthChanged;
+  slot.innerHTML = `<span class="google-loading-pill">${GOOGLE_G_SVG}<span>Cargando acceso con Google...</span></span>`;
+
   try {
     const cfg = await api.auth.config();
     if (!cfg.data?.googleEnabled || !cfg.data?.googleClientId) {
       if (note) {
-        note.textContent = 'Google Sign-In pendiente de configurar (variable GOOGLE_CLIENT_ID).';
+        note.textContent = 'Google Sign-In pendiente de configurar (GOOGLE_CLIENT_ID).';
       }
       slot.innerHTML = '';
       return;
     }
 
     await loadGoogleIdentityScript();
-    if (!window.google?.accounts?.id) return;
+    if (!window.google?.accounts?.id) {
+      throw new Error('SDK de Google no disponible.');
+    }
 
     window.google.accounts.id.initialize({
       client_id: cfg.data.googleClientId,
@@ -213,27 +272,27 @@ async function initGoogleSignInButton(onAuthChanged) {
             ? `¡Cuenta verificada y creada con Google! Bienvenido, ${res.data.usuario.nombre}.`
             : `Sesión iniciada con Google como ${res.data.usuario.nombre}.`;
           showToast(msg, 'success');
-          if (onAuthChanged) onAuthChanged(res.data.usuario);
+          if (googleAuthState.onAuthChanged) googleAuthState.onAuthChanged(res.data.usuario);
         } catch (error) {
           showToast(error.message, 'error');
         }
       }
     });
 
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    slot.innerHTML = '';
-    window.google.accounts.id.renderButton(slot, {
-      theme: isDark ? 'filled_black' : 'outline',
-      size: 'large',
-      shape: 'pill',
-      text: 'continue_with',
-      logo_alignment: 'left',
-      locale: 'es',
-      width: 300
-    });
+    googleAuthState.ready = true;
+    renderGoogleButton();
   } catch {
+    slot.innerHTML = `
+      <button type="button" class="google-retry-btn" id="btn-google-retry">
+        ${GOOGLE_G_SVG}
+        <span>Reintentar conexión con Google</span>
+      </button>
+    `;
+    document.getElementById('btn-google-retry')?.addEventListener('click', () => {
+      initGoogleSignInButton(onAuthChanged);
+    });
     if (note) {
-      note.textContent = 'No se pudo cargar el botón de Google. Usa correo y contraseña.';
+      note.textContent = 'No se pudo cargar el botón de Google. Puedes reintentar o usar correo y contraseña.';
     }
   }
 }
@@ -241,9 +300,21 @@ async function initGoogleSignInButton(onAuthChanged) {
 export function initSharedUI(options = {}) {
   const { onOrderCreated = null, onAuthChanged = null } = options;
 
-  subscribe(renderSharedUI);
+  subscribe((state) => {
+    renderSharedUI(state);
+    if (googleAuthState.ready && googleAuthState.lastTheme !== state.theme) {
+      renderGoogleButton();
+    }
+  });
   renderSharedUI(store);
   initGoogleSignInButton(onAuthChanged);
+
+  window.addEventListener('resize', () => {
+    const dialog = document.getElementById('auth-dialog');
+    if (dialog?.open && googleAuthState.ready) {
+      renderGoogleButton();
+    }
+  });
 
   // Toggle de tema
   document.getElementById('btn-theme-toggle')?.addEventListener('click', toggleTheme);
